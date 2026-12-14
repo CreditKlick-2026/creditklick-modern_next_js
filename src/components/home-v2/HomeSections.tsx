@@ -12,42 +12,53 @@ import h from "./Home.module.css";
 
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.creditklick.creditklick";
 
-// Connector paths in a 1000 x 480 box (stretched to the board): card edge -> short run -> hub
-// Cards are inset 2% from the sides and 16px top/bottom, so their centres sit at y 62 / 181 / 299 / 418
-const LEFT_TRACES = [
-  "M 280 62 H 350 L 425 205",
-  "M 300 181 H 360 L 425 230",
-  "M 300 299 H 360 L 425 250",
-  "M 280 418 H 350 L 425 275",
-];
-const RIGHT_TRACES = [
-  "M 720 62 H 650 L 575 205",
-  "M 700 181 H 640 L 575 230",
-  "M 700 299 H 640 L 575 250",
-  "M 720 418 H 650 L 575 275",
-];
-// Small accent bars sitting on the straight run of each trace
-const ACCENTS = [
-  { x: 304, y: 59 },
-  { x: 322, y: 178 },
-  { x: 322, y: 296 },
-  { x: 304, y: 415 },
+interface TraceDef {
+  id: string;
+  d: string;
+  sx: number;
+  sy: number;
+  ex: number;
+  ey: number;
+  delay: string;
+}
+
+// Smooth S-curves in a 1000 x 520 viewBox connecting each service card port to the outer hub ring (r = 104px)
+const TRACES: readonly TraceDef[] = [
+  { id: "l0", d: "M 275 70 C 350 70, 362 200, 419 211", sx: 275, sy: 70, ex: 419, ey: 211, delay: "0s" },
+  { id: "l1", d: "M 295 197 C 352 197, 370 236, 410 242", sx: 295, sy: 197, ex: 410, ey: 242, delay: "0.9s" },
+  { id: "l2", d: "M 295 323 C 352 323, 370 284, 410 278", sx: 295, sy: 323, ex: 410, ey: 278, delay: "1.8s" },
+  { id: "l3", d: "M 275 450 C 350 450, 362 320, 419 309", sx: 275, sy: 450, ex: 419, ey: 309, delay: "2.7s" },
+  { id: "r0", d: "M 725 70 C 650 70, 638 200, 581 211", sx: 725, sy: 70, ex: 581, ey: 211, delay: "0.45s" },
+  { id: "r1", d: "M 705 197 C 648 197, 630 236, 590 242", sx: 705, sy: 197, ex: 590, ey: 242, delay: "1.35s" },
+  { id: "r2", d: "M 705 323 C 648 323, 630 284, 590 278", sx: 705, sy: 323, ex: 590, ey: 278, delay: "2.25s" },
+  { id: "r3", d: "M 725 450 C 650 450, 638 320, 581 309", sx: 725, sy: 450, ex: 581, ey: 309, delay: "3.15s" },
 ];
 
 function CircuitTraces() {
-  const all = [...LEFT_TRACES, ...RIGHT_TRACES];
   return (
-    <svg className={h.traces} viewBox="0 0 1000 480" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      {all.map((d) => (
-        <path key={`bg-${d}`} d={d} className={h.traceBg} vectorEffect="non-scaling-stroke" />
+    <svg className={h.traces} viewBox="0 0 1000 520" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <filter id="ckTraceGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      {TRACES.map((t) => (
+        <g key={t.id}>
+          <path id={`trace-path-${t.id}`} d={t.d} className={h.traceBg} vectorEffect="non-scaling-stroke" />
+          <path d={t.d} className={h.tracePulse} style={{ animationDelay: t.delay }} vectorEffect="non-scaling-stroke" />
+          <circle cx={t.sx} cy={t.sy} r="4.2" className={h.tracePort} />
+          <circle cx={t.ex} cy={t.ey} r="4.2" className={h.tracePort} />
+          <circle r="3.4" className={h.traceOrbDot} filter="url(#ckTraceGlow)">
+            <animateMotion dur="3.6s" begin={t.delay} repeatCount="indefinite">
+              <mpath href={`#trace-path-${t.id}`} />
+            </animateMotion>
+          </circle>
+        </g>
       ))}
-      {all.map((d) => (
-        <path key={`fx-${d}`} d={d} className={h.tracePulse} vectorEffect="non-scaling-stroke" />
-      ))}
-      {ACCENTS.flatMap(({ x, y }) => [
-        <rect key={`l-${x}-${y}`} x={x} y={y} width="18" height="6" rx="1" className={h.traceAccent} />,
-        <rect key={`r-${x}-${y}`} x={1000 - x - 18} y={y} width="18" height="6" rx="1" className={h.traceAccent} />,
-      ])}
     </svg>
   );
 }
@@ -56,9 +67,8 @@ function NodeCard({ node, inner }: { node: ServiceNode; inner: boolean }) {
   const { Icon } = node;
   return (
     <Link href={node.href} className={cx(h.node, inner && h.nodeInner)}>
-      <span className={cx(h.bracket, h.bracketTl)} aria-hidden="true" />
-      <span className={cx(h.bracket, h.bracketBr)} aria-hidden="true" />
-      <span className={ed.iconBox}><Icon aria-hidden="true" /></span>
+      <span className={h.nodeDot} aria-hidden="true" />
+      <span className={h.nodeIcon}><Icon aria-hidden="true" /></span>
       <span className={h.nodeText}>
         <span className={h.nodeTitle}>{node.title}</span>
         <span className={h.nodeDesc}>{node.desc}</span>
@@ -75,7 +85,7 @@ const SERVICE_BADGES = [
 
 export function HomeServices() {
   return (
-    <Section id="services">
+    <Section tone="white" id="services" className={h.servicesSection}>
       <SectionHeader
         eyebrow="How CreditKlick helps you"
         title="Everything between a low score and"
@@ -83,7 +93,7 @@ export function HomeServices() {
         subtitle="Eight integrated services, each tackling one specific reason your credit is holding you back."
       />
 
-      {/* Desktop: circuit map, four services each side wired into the CreditKlick hub */}
+      {/* Desktop: clean white circuit map, four services each side wired into the glowing CreditKlick orb */}
       <div className={h.board}>
         <CircuitTraces />
         <div className={cx(h.boardCol, h.boardLeft)}>
@@ -91,8 +101,14 @@ export function HomeServices() {
             <NodeCard key={node.title} node={node} inner={i === 1 || i === 2} />
           ))}
         </div>
-        <div className={h.hub}>
-          <Image src="/images/CK.png" alt="CreditKlick" width={120} height={60} className={h.hubLogo} />
+        <div className={h.hub} aria-label="CreditKlick Core Engine">
+          <div className={h.hubHalo} aria-hidden="true" />
+          <div className={h.hubRing} aria-hidden="true" />
+          <div className={h.hubEclipse} aria-hidden="true" />
+          <span className={h.hubWordmark}>Credit<span>Klick</span></span>
+          <span className={h.hubPill}>
+            <i aria-hidden="true" /> 8 services synced
+          </span>
         </div>
         <div className={cx(h.boardCol, h.boardRight)}>
           {RIGHT_NODES.map((node, i) => (
@@ -101,19 +117,19 @@ export function HomeServices() {
         </div>
       </div>
 
-      {/* Tablet & phone: the same eight services as cards */}
+      {/* Tablet & phone: the same eight services as crisp white cards */}
       <div className={cx(ed.grid, h.serviceCards)}>
         {[...LEFT_NODES, ...RIGHT_NODES].map((node) => {
           const { Icon } = node;
           return (
-            <Link key={node.title} href={node.href} className={ed.cell}>
+            <Link key={node.title} href={node.href} className={h.serviceMobileCard}>
               <div className={h.serviceTop}>
-                <span className={ed.iconBox}><Icon aria-hidden="true" /></span>
-                <span className={cx(ed.tag, ed.tagBrand)}>{node.tag}</span>
+                <span className={h.nodeIcon}><Icon aria-hidden="true" /></span>
+                <span className={h.serviceMobileTag}>{node.tag}</span>
               </div>
-              <h3 className={ed.cellTitle}>{node.title}</h3>
-              <p className={ed.cellText}>{node.desc}</p>
-              <span className={cx(ed.textLink, ed.cellFoot)}>
+              <h3 className={h.serviceMobileTitle}>{node.title}</h3>
+              <p className={h.serviceMobileDesc}>{node.desc}</p>
+              <span className={h.serviceMobileLink}>
                 Learn more <ArrowRight size={14} aria-hidden="true" />
               </span>
             </Link>

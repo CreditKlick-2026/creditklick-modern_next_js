@@ -32,7 +32,6 @@ const serifDisplay = Source_Serif_4({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: 'swap',
-  preload: false,
 });
 
 const mono = JetBrains_Mono({
@@ -40,7 +39,6 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: 'swap',
-  preload: false,
 });
 
 // Viewport configuration for mobile optimization

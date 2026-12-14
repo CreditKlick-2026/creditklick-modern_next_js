@@ -13,35 +13,78 @@ import h from "./Home.module.css";
 export function HomeReportShowcase() {
   const stackRef = useRef<HTMLDivElement>(null);
 
-  // As the next card slides over a stuck one, the stuck card sinks back a little (--cover: 0 → 1)
+  // As the next card slides over a stuck one, the stuck card sinks back a little.
+  // Smooth scrolling: layout is read once per frame (all reads, then all writes), and only
+  // GPU-cheap properties change (shade opacity; scale on phones). Nothing runs while the
+  // section is off screen.
   useEffect(() => {
     const stack = stackRef.current;
     if (!stack || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = Array.from(stack.children) as HTMLElement[];
+    const bodies = cards.map((c) => c.querySelector<HTMLElement>("[data-rs-body]"));
+    const shades = cards.map((c) => c.querySelector<HTMLElement>("[data-rs-shade]"));
+    const phone = window.matchMedia("(max-width: 900px)");
+    let sticky = false;
+    let stickTop = 0;
+    let heights: number[] = [];
+    let last: number[] = cards.map(() => -1);
     let frame = 0;
+    let active = false;
+
+    // Values that only change with the viewport size
+    const measure = () => {
+      const style = getComputedStyle(cards[0]);
+      sticky = style.position === "sticky";
+      stickTop = parseFloat(style.top) || 0;
+      heights = cards.map((c) => c.offsetHeight);
+      last = cards.map(() => -1);
+      bodies.forEach((b) => b && (b.style.transform = ""));
+    };
+
     const update = () => {
       frame = 0;
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        const style = getComputedStyle(card);
-        if (!next || style.position !== "sticky") {
-          card.style.removeProperty("--cover");
-          return;
-        }
-        const height = card.offsetHeight;
-        const covered = (parseFloat(style.top) + height - next.getBoundingClientRect().top) / height;
-        card.style.setProperty("--cover", Math.min(1, Math.max(0, covered)).toFixed(3));
+      if (!sticky) {
+        shades.forEach((s) => s && (s.style.opacity = "0"));
+        return;
+      }
+      // reads
+      const tops = cards.map((c) => c.getBoundingClientRect().top);
+      // writes
+      cards.forEach((_, i) => {
+        const cover = i < cards.length - 1 && heights[i]
+          ? Math.min(1, Math.max(0, (stickTop + heights[i] - tops[i + 1]) / heights[i]))
+          : 0;
+        const value = Math.round(cover * 1000) / 1000;
+        if (value === last[i]) return;
+        last[i] = value;
+        const shade = shades[i];
+        if (shade) shade.style.opacity = String(value * 0.1);
+        const body = bodies[i];
+        if (body) body.style.transform = phone.matches && value > 0 ? `scale(${1 - value * 0.03})` : "";
       });
     };
+
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (active && !frame) frame = requestAnimationFrame(update);
     };
-    update();
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      if (active) onScroll();
+    }, { rootMargin: "200px 0px" });
+    io.observe(stack);
+
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -85,7 +128,8 @@ export function HomeReportShowcase() {
               <button type="button" className={h.rsTab} onClick={() => goTo(i)} aria-label={`Show ${slide.category}`}>
                 <Icon aria-hidden="true" /> {slide.category}
               </button>
-              <div className={h.rsBody}>
+              <div className={h.rsBody} data-rs-body>
+                <span className={h.rsShade} data-rs-shade aria-hidden="true" />
                 <div className={h.rsText}>
                   <div className={h.rsMeta}>
                     <span className={h.rsNum}>{String(i + 1).padStart(2, "0")}</span>
