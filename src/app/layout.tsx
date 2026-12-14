@@ -2,7 +2,7 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Outfit, Source_Serif_4, JetBrains_Mono, Geist } from "next/font/google";
+import { Inter, Source_Serif_4, JetBrains_Mono, Geist } from "next/font/google";
 import "./globals.css";
 
 import { Toaster } from 'react-hot-toast'
@@ -18,12 +18,6 @@ const inter = Inter({
   display: 'swap',
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  display: 'swap',
-});
-
 // Marketing face: plain grotesk for headlines, buttons and body (see src/styles/editorial.css)
 const geist = Geist({
   variable: "--font-geist",
@@ -31,13 +25,14 @@ const geist = Geist({
   display: 'swap',
 });
 
-// Editorial kit: serif + mono accents (see src/styles/editorial.css)
+// Editorial kit: serif + mono accents (loaded on demand when referenced)
 const serifDisplay = Source_Serif_4({
   variable: "--font-serif-display",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: 'swap',
+  preload: false,
 });
 
 const mono = JetBrains_Mono({
@@ -45,6 +40,7 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: 'swap',
+  preload: false,
 });
 
 // Viewport configuration for mobile optimization
@@ -131,11 +127,9 @@ export default function RootLayout({
   const websiteSchema = getWebsiteSchema()
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable} ${serifDisplay.variable} ${mono.variable} ${geist.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${serifDisplay.variable} ${mono.variable} ${geist.variable}`}>
       <head>
-        {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Preconnect for critical origins */}
         <link rel="preconnect" href="https://api.creditklick.com" />
         <link rel="preconnect" href="https://www.youtube-nocookie.com" />
 

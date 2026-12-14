@@ -1,8 +1,8 @@
 "use client"
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
+import m from './LayoutMotion.module.css'
 
 export function FloatingActions() {
     const [isVisible, setIsVisible] = useState(false)
@@ -30,22 +30,18 @@ export function FloatingActions() {
         <>
 
             {/* Go to Top Icon - Bottom Right (Exact Legacy Position) */}
-            <AnimatePresence>
-                {isVisible && (
-                    <div className="fixed right-4 bottom-8 z-[9999]">
-                        <motion.button
-                            initial={{ y: 20, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            exit={{ y: 20, opacity: 0 }}
-                            onClick={scrollToTop}
-                            className="bg-brand-soft text-brand border border-brand-soft p-3 rounded-full shadow-lg hover:bg-brand hover:text-white transition-all flex items-center justify-center"
-                            aria-label="Scroll to top"
-                        >
-                            <ArrowUp className="w-5 h-5" />
-                        </motion.button>
-                    </div>
-                )}
-            </AnimatePresence>
+            {isVisible && (
+                <div className="fixed right-4 bottom-8 z-[9999]">
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        className={`${m.riseIn} bg-brand-soft text-brand border border-brand-soft p-3 rounded-full shadow-lg hover:bg-brand hover:text-white transition-all flex items-center justify-center`}
+                        aria-label="Scroll to top"
+                    >
+                        <ArrowUp className="w-5 h-5" />
+                    </button>
+                </div>
+            )}
         </>
     )
 }

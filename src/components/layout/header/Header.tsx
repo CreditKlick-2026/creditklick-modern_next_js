@@ -19,8 +19,11 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { ed, cx, EdButton } from "@/components/editorial";
-import { LoginModal } from "../LoginModal";
+import dynamic from "next/dynamic";
 import s from "./SiteHeader.module.css";
+
+// Login popup (with the OTP API code) is downloaded only when someone opens it
+const LoginModal = dynamic(() => import("../LoginModal").then((mod) => mod.LoginModal), { ssr: false });
 
 interface NavLink {
   label: string;
@@ -311,11 +314,13 @@ export function Header() {
         </div>
       )}
 
-      <LoginModal
-        showLoginModal={showLoginModal}
-        setShowLoginModal={setShowLoginModal}
-        setIsLoggedIn={setIsLoggedIn}
-      />
+      {showLoginModal && (
+        <LoginModal
+          showLoginModal={showLoginModal}
+          setShowLoginModal={setShowLoginModal}
+          setIsLoggedIn={setIsLoggedIn}
+        />
+      )}
     </>
   );
 }

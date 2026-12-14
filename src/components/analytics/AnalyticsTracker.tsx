@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Cookies from "js-cookie";
-import api from "@/services/api";
 
 const generateId = () => {
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
@@ -75,12 +74,10 @@ export function AnalyticsTracker() {
                 const endpoint = "/api/v1/analytics/view";
                 const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
                 
-                if (typeof navigator !== "undefined" && navigator.sendBeacon) {
-                    const sent = navigator.sendBeacon(endpoint, blob);
-                    if (!sent) {
-                        await api.post("/analytics/view", payload).catch(() => {});
-                    }
-                } else {
+                const sent = typeof navigator !== "undefined" && !!navigator.sendBeacon && navigator.sendBeacon(endpoint, blob);
+                if (!sent) {
+                    // Rare fallback: load the API client (axios) only when it is needed
+                    const { default: api } = await import("@/services/api");
                     await api.post("/analytics/view", payload).catch(() => {});
                 }
             } catch {

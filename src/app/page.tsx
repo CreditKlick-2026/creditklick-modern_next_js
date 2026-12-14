@@ -13,8 +13,8 @@ import { SectionGap } from '@/components/editorial/SectionGap'
 import HeroBanner from '@/components/home/HeroBanner'
 import AppDownload from '@/components/home/app-download'
 
-// Dynamic rendering
-export const dynamic = 'auto'
+// Static generation with hourly revalidation for instant TTFB
+export const dynamic = 'force-static'
 export const revalidate = 3600 // Revalidate every hour
 
 export const metadata: Metadata = {

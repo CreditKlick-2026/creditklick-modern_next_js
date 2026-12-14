@@ -225,7 +225,7 @@ export function HomeApp() {
           </div>
         </div>
         <div className={h.appVisual}>
-          <Image src="/images/App.png" alt="CreditKlick app screens" width={840} height={840} />
+          <Image src="/images/App.webp" alt="CreditKlick app screens" width={840} height={840} sizes="(max-width: 768px) 90vw, 420px" />
         </div>
       </div>
     </Section>

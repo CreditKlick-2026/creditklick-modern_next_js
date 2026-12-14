@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { getLottie } from "@/lib/lottie-global";
+import { preload } from "react-dom";
+import { getLottie, LOTTIE_SRC } from "@/lib/lottie-global";
 
 interface LottieAnim {
   addEventListener: (event: string, cb: () => void) => void;
@@ -10,8 +11,39 @@ interface LottieAnim {
 
 const DESKTOP_RATIO = 500 / 1250;
 const MOBILE_SIZE = 420;
+const BANNER_VERSION = "7";
+const DESKTOP_JSON = `/animations/SDDesktopBanner_v3.json?v=${BANNER_VERSION}`;
+const MOBILE_JSON = `/animations/SDMobileBanner_v3.json?v=${BANNER_VERSION}`;
+// First frame of each banner as a tiny image, shown at once until the animation is ready
+const DESKTOP_POSTER = "/images/hero/hero-banner-desktop.webp";
+const MOBILE_POSTER = "/images/hero/hero-banner-mobile.webp";
+const DESKTOP_MQ = "(min-width: 768px)";
+const MOBILE_MQ = "(max-width: 767.98px)";
+
+/** Same first-frame image in both slots; the browser downloads only the one that matches the screen. */
+function Poster() {
+  return (
+    <picture>
+      <source media={DESKTOP_MQ} srcSet={DESKTOP_POSTER} />
+      <img
+        src={MOBILE_POSTER}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-contain"
+      />
+    </picture>
+  );
+}
 
 export default function HeroBanner() {
+  // Start downloading the player and the right banner JSON together with the page,
+  // not after hydration
+  preload(LOTTIE_SRC, { as: "script" });
+  preload(DESKTOP_JSON, { as: "fetch", crossOrigin: "anonymous", media: DESKTOP_MQ });
+  preload(MOBILE_JSON, { as: "fetch", crossOrigin: "anonymous", media: MOBILE_MQ });
+
   const desktopContainerRef = useRef<HTMLDivElement>(null);
   const mobileContainerRef = useRef<HTMLDivElement>(null);
   const [isDesktopLoaded, setIsDesktopLoaded] = useState(false);
@@ -20,80 +52,66 @@ export default function HeroBanner() {
   useEffect(() => {
     let desktopAnim: LottieAnim | null = null;
     let mobileAnim: LottieAnim | null = null;
+    let loadingDesktop = false;
+    let loadingMobile = false;
     let cancelled = false;
 
-    getLottie().then(async (lottie) => {
-      if (cancelled || !lottie) return;
-      const isDesktop = window.innerWidth >= 768;
+    const lottiePromise = getLottie();
 
-      const initDesktop = async () => {
-        if (!desktopContainerRef.current || desktopAnim) return;
-        try {
-          const res = await fetch(`/animations/SDDesktopBanner_v3.json?v=6&t=${Date.now()}`, { cache: "no-store" });
-          const animData = await res.json();
-          if (cancelled || !desktopContainerRef.current) return;
-          desktopContainerRef.current.innerHTML = "";
-          const anim: LottieAnim = lottie.loadAnimation({
-            container: desktopContainerRef.current,
-            renderer: "svg",
-            loop: true,
-            autoplay: true,
-            animationData: animData,
-          });
-          desktopAnim = anim;
-          const onLoaded = () => setIsDesktopLoaded(true);
-          anim.addEventListener("DOMLoaded", onLoaded);
-          anim.addEventListener("data_ready", onLoaded);
-          setTimeout(onLoaded, 1200);
-        } catch (e) {
-          console.error("Failed to load desktop banner:", e);
-        }
-      };
+    const loadVariant = async (variant: "desktop" | "mobile") => {
+      const isDesktop = variant === "desktop";
+      if (isDesktop && (desktopAnim || loadingDesktop || !desktopContainerRef.current)) return;
+      if (!isDesktop && (mobileAnim || loadingMobile || !mobileContainerRef.current)) return;
 
-      const initMobile = async () => {
-        if (!mobileContainerRef.current || mobileAnim) return;
-        try {
-          const res = await fetch(`/animations/SDMobileBanner_v3.json?v=6&t=${Date.now()}`, { cache: "no-store" });
-          const animData = await res.json();
-          if (cancelled || !mobileContainerRef.current) return;
-          mobileContainerRef.current.innerHTML = "";
-          const anim: LottieAnim = lottie.loadAnimation({
-            container: mobileContainerRef.current,
-            renderer: "svg",
-            loop: true,
-            autoplay: true,
-            animationData: animData,
-          });
-          mobileAnim = anim;
-          const onLoaded = () => setIsMobileLoaded(true);
-          anim.addEventListener("DOMLoaded", onLoaded);
-          anim.addEventListener("data_ready", onLoaded);
-          setTimeout(onLoaded, 1200);
-        } catch (e) {
-          console.error("Failed to load mobile banner:", e);
-        }
-      };
+      if (isDesktop) loadingDesktop = true;
+      else loadingMobile = true;
 
-      if (isDesktop) {
-        initDesktop();
-      } else {
-        initMobile();
+      const url = isDesktop ? DESKTOP_JSON : MOBILE_JSON;
+
+      try {
+        // Fetch animation JSON in parallel with lottie runtime load
+        const [lottie, animData] = await Promise.all([
+          lottiePromise,
+          fetch(url, { mode: "cors", credentials: "same-origin" }).then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          }),
+        ]);
+
+        const container = isDesktop ? desktopContainerRef.current : mobileContainerRef.current;
+        if (cancelled || !lottie || !container) return;
+
+        container.innerHTML = "";
+        const anim: LottieAnim = lottie.loadAnimation({
+          container,
+          renderer: "svg",
+          loop: true,
+          autoplay: true,
+          animationData: animData,
+        });
+
+        if (isDesktop) desktopAnim = anim;
+        else mobileAnim = anim;
+
+        const onLoaded = () => (isDesktop ? setIsDesktopLoaded(true) : setIsMobileLoaded(true));
+        anim.addEventListener("DOMLoaded", onLoaded);
+        anim.addEventListener("data_ready", onLoaded);
+        setTimeout(onLoaded, 1200);
+      } catch (e) {
+        console.error(`Failed to load ${variant} banner:`, e);
       }
+    };
 
-      const handleResize = () => {
-        const nowDesktop = window.innerWidth >= 768;
-        if (nowDesktop) {
-          initDesktop();
-        } else {
-          initMobile();
-        }
-      };
+    const loadActive = () => {
+      loadVariant(window.innerWidth >= 768 ? "desktop" : "mobile");
+    };
 
-      window.addEventListener("resize", handleResize);
-    });
+    loadActive();
+    window.addEventListener("resize", loadActive, { passive: true });
 
     return () => {
       cancelled = true;
+      window.removeEventListener("resize", loadActive);
       desktopAnim?.destroy();
       mobileAnim?.destroy();
     };
@@ -109,17 +127,10 @@ export default function HeroBanner() {
           className="hidden md:block relative w-full max-w-[1250px] mx-auto"
           style={{ paddingBottom: `${DESKTOP_RATIO * 100}%` }}
         >
-          {!isDesktopLoaded && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-gradient-to-r from-brand-soft via-brand-soft to-brand-soft animate-pulse">
-              <svg className="w-10 h-10 text-brand animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
-            </div>
-          )}
+          {!isDesktopLoaded && <Poster />}
           <div
             ref={desktopContainerRef}
-            className="absolute inset-0 transition-opacity duration-700"
+            className="absolute inset-0"
             style={{ opacity: isDesktopLoaded ? 1 : 0 }}
           />
         </div>
@@ -128,17 +139,10 @@ export default function HeroBanner() {
           className="block md:hidden relative w-full mx-auto"
           style={{ maxWidth: MOBILE_SIZE, height: MOBILE_SIZE }}
         >
-          {!isMobileLoaded && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-gradient-to-r from-brand-soft via-brand-soft to-brand-soft animate-pulse">
-              <svg className="w-8 h-8 text-brand animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-              </svg>
-            </div>
-          )}
+          {!isMobileLoaded && <Poster />}
           <div
             ref={mobileContainerRef}
-            className="absolute inset-0 transition-opacity duration-700"
+            className="absolute inset-0"
             style={{ opacity: isMobileLoaded ? 1 : 0 }}
           />
         </div>

@@ -10,6 +10,7 @@
   padding: 16px;
   background: rgba(10, 20, 45, 0.55);
   backdrop-filter: blur(4px);
+  animation: lm-fade 180ms ease-out both;
 }
 
 .card {
@@ -158,3 +159,9 @@
 .foot a:hover { color: #15803d; }
 
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+
+/* Enter animation (CSS, so the popup needs no framer-motion) */
+.card { animation: lm-pop 220ms ease-out both; }
+@keyframes lm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lm-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .card { animation: none; } }

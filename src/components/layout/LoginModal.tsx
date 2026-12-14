@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
 import { X, MessageCircle, Loader2, Lock } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { verificationAPI } from '@/services/api'
@@ -117,21 +116,14 @@ export function LoginModal({ showLoginModal, setShowLoginModal, setIsLoggedIn }:
     }
 
     return (
-        <AnimatePresence>
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className={s.backdrop}
-                onClick={(e) => e.target === e.currentTarget && close()}
-            >
-                <motion.div
+        <div
+            className={s.backdrop}
+            onClick={(e) => e.target === e.currentTarget && close()}
+        >
+                <div
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="login-title"
-                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96, y: 12 }}
                     className={s.card}
                 >
                     <button type="button" onClick={close} className={s.close} aria-label="Close">
@@ -213,8 +205,7 @@ export function LoginModal({ showLoginModal, setShowLoginModal, setIsLoggedIn }:
                             <MessageCircle aria-hidden="true" /> Help on WhatsApp
                         </a>
                     </div>
-                </motion.div>
-            </motion.div>
-        </AnimatePresence>
+                </div>
+        </div>
     )
 }

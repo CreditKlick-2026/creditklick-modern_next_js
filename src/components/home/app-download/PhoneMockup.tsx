@@ -36,7 +36,7 @@ export const PhoneMockup: React.FC = () => {
           <span className={s.phoneBtnPwr} aria-hidden="true" />
           <div className={s.phoneScreen}>
             <Image
-              src="/images/App.png"
+              src="/images/App.webp"
               alt="CreditKlick app home screen showing a credit score of 823"
               width={846}
               height={1859}

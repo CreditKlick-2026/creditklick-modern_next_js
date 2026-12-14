@@ -27,7 +27,7 @@ const FEATURED_ARTICLE: MediaArticle = {
   headline: "IMS Introduces Credit Refine: A Revolutionary Product by CreditKlick",
   excerpt:
     "South Asia's leading multimedia news agency features CreditKlick's breakthrough credit-repair and automated bureau audit platform designed for millions of Indian borrowers.",
-  image: "/images/Media/FirstImageMedia.png",
+  image: "/images/Media/FirstImageMedia.webp",
   date: "May 30, 2023",
   url: "https://aninews.in/news/business/business/ims-introduces-credit-refine-a-revolutionary-product-by-creditklick20230530190234/",
   urlDisplay: "aninews.in/news/business/ims-introduces-credit-refine...",
@@ -43,7 +43,7 @@ const MEDIA_GRID_ARTICLES: MediaArticle[] = [
     headline: "IMS introduces Credit Refine: A revolutionary product by CreditKlick",
     excerpt:
       "Spotlighting CreditKlick's dedicated approach to improving creditworthiness and securing prime institutional loan terms across India.",
-    image: "/images/Media/SecondImageMedia.png",
+    image: "/images/Media/SecondImageMedia.webp",
     date: "May 30, 2023",
     url: "https://www.lokmattimes.com/business/ims-introduces-credit-refine-a-revolutionary-product-by-creditklick/",
     urlDisplay: "lokmattimes.com/business/ims-introduces-credit-refine...",
@@ -69,7 +69,7 @@ const MEDIA_GRID_ARTICLES: MediaArticle[] = [
     headline: "Credit Klick - Transforming Credit Delivery in India with Technology",
     excerpt:
       "Featured profile on YourStory exploring how CreditKlick leverages modern digital architecture to change how credit is accessed in India.",
-    image: "/images/Media/FourthImageMedia.png",
+    image: "/images/Media/FourthImageMedia.webp",
     date: "Featured Story",
     url: "https://yourstory.com/companies/credit-klick",
     urlDisplay: "yourstory.com/companies/credit-klick",
@@ -82,7 +82,7 @@ const MEDIA_GRID_ARTICLES: MediaArticle[] = [
     headline: "CreditKlick - Company Profile, Track Record & Market Intelligence",
     excerpt:
       "Enterprise verification and market intelligence overview of CreditKlick's lending marketplace and credit repair infrastructure.",
-    image: "/images/Media/SeventhImageMedia.png",
+    image: "/images/Media/SeventhImageMedia.webp",
     date: "Verified Profile",
     url: "https://tracxn.com/d/companies/creditklick",
     urlDisplay: "tracxn.com/d/companies/creditklick",
@@ -95,7 +95,7 @@ const MEDIA_GRID_ARTICLES: MediaArticle[] = [
     headline: "Creditklick Launches Revolutionary Financial Tool 'Credit Refine'",
     excerpt:
       "Coverage highlighting how Credit Refine empowers borrowers to fix credit errors, monitor bureau health, and qualify for lower interest rates.",
-    image: "/images/Media/FifthImageMedia.png",
+    image: "/images/Media/FifthImageMedia.webp",
     date: "July 2, 2023",
     url: "https://www.pinterest.com/pin/creditklick-launches-revolutionary-financial-tool-credit-refine-to-empower-individuals-in-managing-credit-scores--898468194400494050/",
     urlDisplay: "moneyinformation.org/creditklick-credit-refine...",
@@ -108,7 +108,7 @@ const MEDIA_GRID_ARTICLES: MediaArticle[] = [
     headline: "CreditKlick Financial Platform - High-Performance Web Application Showcase",
     excerpt:
       "In-depth architectural review of CreditKlick's instant score engine, secure 256-bit infrastructure, and personalized loan comparison system.",
-    image: "/images/Media/SixthImageMedia.png",
+    image: "/images/Media/SixthImageMedia.webp",
     date: "Tech Showcase",
     url: "https://shipsar.com/projects/creditklick",
     urlDisplay: "shipsar.com/projects/creditklick",

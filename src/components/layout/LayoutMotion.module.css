@@ -1,0 +1,51 @@
+/* Small enter animations for the site shell (scroll bar, back-to-top, cookie banner).
+   Plain CSS so framer-motion is not loaded on every page. */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 9999;
+  background: var(--color-blue-400, #54a2ff);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 120ms linear;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.riseIn {
+  animation: ck-rise-in 220ms ease-out both;
+}
+
+.slideUp {
+  animation: ck-slide-up 280ms ease-out both;
+}
+
+@keyframes ck-rise-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ck-slide-up {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress { transition: none; }
+  .riseIn,
+  .slideUp { animation: none; }
+}
+
+/* 404 page */
+.fadeIn { animation: ck-fade-in 400ms ease-out both; }
+.pop { animation: ck-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes ck-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ck-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fadeIn,
+  .pop { animation: none; }
+}
