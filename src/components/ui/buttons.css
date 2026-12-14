@@ -1,10 +1,10 @@
 /* ==========================================================================
-   GLOBAL BRAND BUTTON SYSTEM - #1c398e (CreditKlick Brand Navy)
+   GLOBAL BRAND BUTTON SYSTEM - #0b3ea8 (CreditKlick Brand Navy)
    Modular UI button system
    ========================================================================== */
 
 :root {
-  --btn-brand-bg: #1c398e;
+  --btn-brand-bg: #0b3ea8;
   --btn-brand-hover: #152c70;
   --btn-brand-active: #0f1f50;
   --btn-brand-glow: rgba(28, 57, 142, 0.32);

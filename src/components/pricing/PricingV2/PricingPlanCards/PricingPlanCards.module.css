@@ -3,14 +3,25 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 18px 16px;
-    font-family: var(--pv-mono);
-    font-size: 13px;
+    width: calc(100% - 32px);
+    max-width: var(--pv-max);
+    margin: 0 auto;
+    padding: 16px;
+    font-family: var(--pv-sans);
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--pv-green-ink);
-    border-bottom: 1px solid var(--pv-line);
+    letter-spacing: -0.01em;
+    color: var(--pv-green);
+    background: #fff;
+    border: 1px solid var(--pv-line);
+    border-top: 0;
     text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+@media (min-width: 768px) {
+    .compareLink { width: calc(100% - 64px); }
 }
 
 .compareLink:hover { background: var(--pv-green-soft); }
+.compareLink:focus-visible { outline: 2px solid var(--pv-green); outline-offset: -2px; }

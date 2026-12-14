@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from 'react'
-import { CheckCircle2, ArrowLeft, Mail, Phone, MessageSquareWarning, Send, Lock } from 'lucide-react'
+import { CheckCircle2, ArrowLeft, Mail, Phone, Send, Lock } from 'lucide-react'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import { contactsAPI } from '@/services/api'
@@ -97,9 +97,8 @@ export default function RegisterComplaintClient() {
         <div className="rc">
             <section className="rc-hero">
                 <div className="rc-wrap">
-                    <span className="rc-hero-icon"><MessageSquareWarning aria-hidden="true" /></span>
-                    <p className="rc-eyebrow">Grievance Portal</p>
-                    <h1>Register a Complaint</h1>
+                    <span className="rc-eyebrow">Grievance portal</span>
+                    <h1>Register a <span>complaint.</span></h1>
                     <p className="rc-hero-sub">
                         We take every complaint seriously. Submit your grievance below and our team will investigate and resolve it within 24–48 business hours.
                     </p>

@@ -1,0 +1,297 @@
+/* Step scenes: a bracketed frame holding a tiny piece of the product as each step looks.
+   Loops are slow and stop entirely under reduced motion. */
+
+.frame {
+  position: relative;
+  min-height: 236px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.cornerTL, .cornerTR, .cornerBL, .cornerBR {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid #a3a3a3;
+}
+.cornerTL { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.cornerTR { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.cornerBL { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.cornerBR { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  text-align: left;
+}
+
+.label {
+  font-family: var(--ed-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #737373;
+}
+.label + .input, .label + .otp { margin-top: -2px; }
+
+.input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  font-family: var(--ed-mono);
+  font-size: 14px;
+  color: var(--ed-ink);
+  background: #fff;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+}
+
+.prefix {
+  padding-right: 8px;
+  color: var(--ed-faint);
+  border-right: 1px solid var(--ed-line);
+}
+
+/* OTP boxes: each digit lands in turn, the box goes brand-blue, then the cycle restarts */
+.otp {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.otpBox {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  font-family: var(--ed-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ed-ink);
+  background: #fff;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+  animation: otpBox 7s ease infinite both;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+
+.otpDigit {
+  animation: otpDigit 7s ease infinite both;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+
+@keyframes otpDigit {
+  0%, 4% { opacity: 0; transform: translateY(4px); }
+  8%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes otpBox {
+  0%, 4% { border-color: var(--ed-line); }
+  8%, 90% { border-color: var(--ed-brand); box-shadow: inset 0 0 0 1px var(--ed-brand-soft); }
+  96%, 100% { border-color: var(--ed-line); box-shadow: none; }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 5px 10px;
+  font-family: var(--ed-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.chipOk {
+  color: var(--ed-success, #047857);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.verified { animation: verified 7s ease infinite both; }
+
+@keyframes verified {
+  0%, 26% { opacity: 0; transform: translateY(4px); }
+  32%, 90% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; }
+}
+
+/* ── 02 · consent + wire ── */
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  font-family: var(--ed-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ed-ink);
+  background: #fff;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+}
+
+.checkbox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: #fff;
+  background: var(--ed-brand);
+  border-radius: 3px;
+}
+
+.wire { width: 100%; max-width: 300px; height: auto; margin: 2px auto 0; overflow: visible; }
+.bracket { fill: none; stroke: #a3a3a3; stroke-width: 1.5; }
+.ckTile { fill: var(--ed-brand); }
+.ckText { font-family: var(--ed-mono); font-size: 15px; font-weight: 700; fill: #fff; }
+.bureauTile { fill: #fff; stroke: var(--ed-line); }
+.bureauText { font-family: var(--ed-mono); font-size: 13px; font-weight: 700; fill: #404040; }
+
+.cable { fill: none; stroke: #404040; stroke-width: 2.2; stroke-linecap: round; }
+
+/* Data packets travelling from the bureau back to CreditKlick */
+.cableFlow {
+  fill: none;
+  stroke: var(--ed-brand-dot);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 18;
+  animation: flow 1.4s linear infinite;
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: 24; }
+}
+
+.lockBadge circle { fill: #fff; stroke: #404040; stroke-width: 1.5; }
+.lockBody { fill: #404040; }
+.lockShackle { fill: none; stroke: #404040; stroke-width: 1.6; }
+
+/* ── 03 · score plan ── */
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.gauge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gaugeSvg { width: 140px; height: auto; overflow: visible; }
+
+.gaugeTrack { fill: none; stroke: var(--ed-line); stroke-width: 9; }
+
+.gaugeFill {
+  fill: none;
+  stroke: var(--ed-brand);
+  stroke-width: 9;
+  animation: gauge 7s ease-out infinite both;
+}
+
+@keyframes gauge {
+  0% { stroke-dasharray: 0 var(--arc); }
+  22%, 92% { stroke-dasharray: var(--filled) var(--arc); }
+  100% { stroke-dasharray: 0 var(--arc); }
+}
+
+.score {
+  margin-top: -30px;
+  font-family: var(--ed-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ed-ink);
+}
+
+.scoreLabel {
+  margin-top: 4px;
+  font-family: var(--ed-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #737373;
+}
+
+.factors {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+}
+
+.factor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  font-family: var(--ed-sans);
+  font-size: 12.5px;
+  color: var(--ed-ink);
+}
+
+.factor + .factor { border-top: 1px solid var(--ed-line); }
+
+.tag {
+  flex: none;
+  padding: 2px 7px;
+  font-family: var(--ed-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.tagOk { color: var(--ed-success, #047857); background: #ecfdf5; border: 1px solid #a7f3d0; }
+.tagWarn { color: var(--ed-warn, #b45309); background: #fffbeb; border: 1px solid #fde68a; }
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  font-family: var(--ed-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ed-brand-deep, #0b3ea8);
+  background: var(--ed-brand-tint);
+  border: 1px solid var(--ed-brand-soft);
+  border-left: 3px solid var(--ed-brand);
+  border-radius: 2px;
+}
+
+.nextLabel {
+  font-family: var(--ed-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ed-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otpBox, .otpDigit, .verified, .cableFlow, .gaugeFill { animation: none; }
+  .otpBox { border-color: var(--ed-brand); }
+  .gaugeFill { stroke-dasharray: var(--filled) var(--arc); }
+}

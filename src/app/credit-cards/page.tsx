@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const creditCards = [
     { name: 'AU Bank Credit Cards', bank: 'AU Small Finance Bank', bg: 'linear-gradient(135deg, #f59e0b, #b45309 60%, #7c2d12)', href: '/credit-card/au-bank' },
     { name: 'IDFC First Credit Cards', bank: 'IDFC FIRST Bank', bg: 'linear-gradient(135deg, #b91c1c, #7f1d1d 65%, #450a0a)', href: '/credit-card/idfc-bank' },
-    { name: 'SBI Credit Cards', bank: 'SBI Card', bg: 'linear-gradient(135deg, #3b82f6, #1e40af 60%, #1e1b4b)', href: '/credit-card/sbi-bank' },
-    { name: 'Yes Bank Credit Cards', bank: 'YES BANK', bg: 'linear-gradient(135deg, #0ea5e9, #1d4ed8 55%, #172554)', href: '/credit-card/yes-bank' }
+    { name: 'SBI Credit Cards', bank: 'SBI Card', bg: 'linear-gradient(135deg, #3b7bff, #0b3ea8 60%, #1e1b4b)', href: '/credit-card/sbi-bank' },
+    { name: 'Yes Bank Credit Cards', bank: 'YES BANK', bg: 'linear-gradient(135deg, #0ea5e9, #0f4ad1 55%, #172554)', href: '/credit-card/yes-bank' }
 ]
 
 const creditTable = [

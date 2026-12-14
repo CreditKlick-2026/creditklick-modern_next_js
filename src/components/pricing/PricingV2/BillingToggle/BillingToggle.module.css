@@ -1,19 +1,19 @@
-/* ── Billing toggle ──────────────────────────────────────────────────────── */
+/* ── Billing toggle (segmented, editorial) ───────────────────────────────── */
 
 .toggle {
     display: inline-grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    border: 1px solid #bfdbfe;
-    background: #ffffff;
-    border-radius: 8px;
+    gap: 1px;
+    border: 1px solid var(--pv-line-strong);
+    background: var(--pv-line-strong);
+    border-radius: 2px;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
 }
 
 .toggleOnDark {
     border-color: rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.22);
 }
 
 .toggleBtn {
@@ -21,73 +21,67 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-width: 108px;
-    height: 38px;
+    min-width: 112px;
+    height: 40px;
     padding: 0 14px;
-    font-family: var(--pv-mono);
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-family: var(--pv-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #64748b;
-    background: transparent;
+    color: var(--pv-ink-2);
+    background: #fff;
     border: 0;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.toggleOnDark .toggleBtn { color: rgba(255, 255, 255, 0.8); }
+.toggleBtn:hover { background: var(--pv-green-soft); }
+.toggleBtn:focus-visible { outline: 2px solid var(--pv-green); outline-offset: -2px; position: relative; z-index: 1; }
 
-.toggleBtn[aria-pressed="true"] {
-    color: #1e40af;
-    background: #dbe8fd;
-    box-shadow: 0 0 0 1px #93c5fd inset;
-}
+.toggleOnDark .toggleBtn { color: rgba(255, 255, 255, 0.8); background: var(--pv-dark); }
 
-.toggleOnDark .toggleBtn[aria-pressed="true"] {
-    color: #ffffff;
-    background: #2563eb;
-    box-shadow: 0 0 0 1px #60a5fa inset;
+.toggleBtn[aria-pressed="true"],
+.toggleBtn[aria-pressed="true"]:hover {
+    color: #fff;
+    background: var(--pv-green);
 }
 
 .saveTag {
     font-size: 10px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     padding: 2px 6px;
-    border-radius: 4px;
+    border-radius: 2px;
     background: #fef3c7;
     color: #92400e;
     font-weight: 700;
 }
 
-.toggleOnDark .saveTag { background: rgba(250, 204, 21, 0.25); color: #fde68a; }
+.toggleBtn[aria-pressed="true"] .saveTag { background: #fde68a; color: #78350f; }
+
+/* ── "Include AI agents" switch ──────────────────────────────────────────── */
 
 .aiSwitch {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    height: 38px;
+    height: 42px;
     padding: 0 14px;
-    border-radius: 8px;
-    border: 1px solid #bfdbfe;
+    border-radius: 2px;
+    border: 1px solid var(--pv-line-strong);
     cursor: pointer;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
-    transition: all 0.2s ease;
+    background: #fff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.aiSwitchOnDark {
-    border-color: rgba(255, 255, 255, 0.22);
-    background: transparent;
-}
+.aiSwitch:hover { border-color: var(--pv-green); }
+.aiSwitch:focus-visible { outline: 2px solid var(--pv-green); outline-offset: 2px; }
 
-.aiSwitch:hover {
-    border-color: #2563eb;
-}
+.aiSwitchOnDark { border-color: rgba(255, 255, 255, 0.22); background: transparent; }
 
 .aiSwitchChecked {
-    background: #eff6ff;
-    border-color: #2563eb;
+    background: var(--pv-green-soft);
+    border-color: var(--pv-green);
 }
 
 .aiSwitchTrack {
@@ -95,18 +89,14 @@
     width: 28px;
     height: 16px;
     border-radius: 9999px;
-    background: #cbd5e1;
+    background: var(--pv-line-strong);
     transition: background-color 0.2s ease;
     flex-shrink: 0;
 }
 
-.aiSwitchOnDark .aiSwitchTrack {
-    background: rgba(255, 255, 255, 0.3);
-}
+.aiSwitchOnDark .aiSwitchTrack { background: rgba(255, 255, 255, 0.3); }
 
-.aiSwitchChecked .aiSwitchTrack {
-    background: #2563eb;
-}
+.aiSwitchChecked .aiSwitchTrack { background: var(--pv-green); }
 
 .aiSwitchThumb {
     position: absolute;
@@ -115,31 +105,23 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: #ffffff;
+    background: #fff;
     transition: left 0.2s ease;
 }
 
-.aiSwitchChecked .aiSwitchThumb {
-    left: 14px;
-}
+.aiSwitchChecked .aiSwitchThumb { left: 14px; }
 
 .aiSwitchLabel {
-    font-family: var(--pv-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #475569;
+    font-family: var(--pv-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--pv-ink-2);
     text-transform: uppercase;
 }
 
-.aiSwitchOnDark .aiSwitchLabel {
-    color: rgba(255, 255, 255, 0.85);
-}
+.aiSwitchOnDark .aiSwitchLabel { color: rgba(255, 255, 255, 0.85); }
 
-.aiSwitchChecked .aiSwitchLabel {
-    color: #1e40af;
-}
+.aiSwitchChecked .aiSwitchLabel { color: var(--pv-green); }
 
-.aiSwitchOnDark.aiSwitchChecked .aiSwitchLabel {
-    color: #ffffff;
-}
+.aiSwitchOnDark.aiSwitchChecked .aiSwitchLabel { color: #fff; }

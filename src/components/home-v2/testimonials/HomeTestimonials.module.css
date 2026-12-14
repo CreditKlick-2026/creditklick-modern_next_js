@@ -1,0 +1,350 @@
+/* Customer stories: a featured story with its score journey chart, then three white portrait cards
+   (flat system: 2px corners, hairline borders) each led by the score change it describes */
+
+/* ── Person row ─────────────────────────────────────────────────────────── */
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-family: var(--ed-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ed-brand);
+  background: var(--ed-brand-tint);
+  border: 1px solid var(--ed-brand-soft);
+  border-radius: 50%;
+}
+
+.personLarge .avatar { width: 54px; height: 54px; font-size: 15px; }
+
+.who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+.name {
+  font-family: var(--ed-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ed-ink);
+}
+
+.personLarge .name { font-size: 18px; }
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--ed-sans);
+  font-size: 13px;
+  color: var(--ed-muted);
+}
+
+.meta svg { width: 13px; height: 13px; flex: none; color: var(--ed-faint); }
+
+/* ── Featured story ─────────────────────────────────────────────────────── */
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 14px;
+  background: #fff;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+}
+
+@media (min-width: 900px) {
+  .featured { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+
+.featuredCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 30px 30px;
+}
+
+.featuredTag {
+  width: fit-content;
+  padding: 5px 10px;
+  font-family: var(--ed-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ed-brand);
+  background: var(--ed-brand-tint);
+  border: 1px solid var(--ed-brand-soft);
+  border-radius: 2px;
+}
+
+.featuredQuote {
+  flex: 1;
+  margin: 0;
+  font-family: var(--ed-display);
+  font-size: clamp(18px, 1.9vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: #404040;
+}
+
+.featuredQuote::before { content: "“"; color: var(--ed-brand); }
+.featuredQuote::after { content: "”"; color: var(--ed-brand); }
+
+/* Chart side: dotted canvas, ruled off from the quote */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 26px 20px;
+  background:
+    radial-gradient(rgba(115, 115, 115, 0.22) 0.75px, transparent 0.75px) 0 0 / 8px 8px,
+    var(--ed-canvas, #fafafa);
+  border-top: 1px solid var(--ed-line);
+}
+
+@media (min-width: 900px) {
+  .chart { border-top: 0; border-left: 1px solid var(--ed-line); }
+}
+
+.chartHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.chartLabel {
+  font-family: var(--ed-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ed-faint);
+}
+
+.chartDelta,
+.outcomeDelta {
+  padding: 3px 8px;
+  font-family: var(--ed-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ed-success, #047857);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 2px;
+}
+
+.chartSvg { width: 100%; height: auto; margin-top: auto; overflow: visible; }
+
+.stopTop { stop-color: var(--ed-brand); stop-opacity: 0.22; }
+.stopBottom { stop-color: var(--ed-brand); stop-opacity: 0; }
+
+.gridLine { stroke: var(--ed-line); stroke-width: 1; stroke-dasharray: 3 4; }
+.gridText, .axisText {
+  font-family: var(--ed-mono);
+  font-size: 9.5px;
+  fill: var(--ed-faint);
+}
+.axisText { text-transform: uppercase; letter-spacing: 0.06em; }
+
+.line {
+  fill: none;
+  stroke: var(--ed-brand);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dotFrom { fill: #fff; stroke: var(--ed-faint); stroke-width: 2; }
+.dotTo { fill: var(--ed-brand); stroke: #fff; stroke-width: 2.5; }
+
+.pointText {
+  font-family: var(--ed-display);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ed-muted);
+}
+.pointTextTo { font-size: 20px; fill: var(--ed-ink); }
+
+/* Draw the line as the chart scrolls into view (browsers with scroll-driven animations) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    .area, .dotTo, .pointTextTo {
+      animation: appear linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Story cards ────────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--ed-line);
+  border-radius: 2px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover { border-color: var(--ed-brand-soft); transform: translateY(-2px); }
+
+.quote {
+  flex: 1;
+  margin: 0;
+  padding: 22px 24px 26px;
+  font-family: var(--ed-sans);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #404040;
+}
+
+.quote::before { content: "“"; color: var(--ed-brand); }
+.quote::after { content: "”"; color: var(--ed-brand); }
+
+.card .person {
+  padding: 18px 24px 22px;
+  border-top: 1px solid var(--ed-line);
+}
+
+/* Outcome header of each card */
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 150px;
+  padding: 20px 24px 18px;
+  background: var(--ed-canvas, #fafafa);
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.outcomeTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.outcomeLabel {
+  font-family: var(--ed-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ed-faint);
+}
+
+.scores {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--ed-display);
+  letter-spacing: -0.03em;
+}
+
+.scoreFrom { font-size: 26px; font-weight: 600; color: var(--ed-faint); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.arrow { font-size: 20px; color: var(--ed-faint); }
+.scoreTo { font-size: 38px; font-weight: 700; line-height: 1; color: var(--ed-brand); }
+
+/* 300–900 track with the before → after segment */
+.track {
+  position: relative;
+  height: 6px;
+  margin-top: 4px;
+  background: var(--ed-line);
+  border-radius: 3px;
+}
+
+.trackFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--from);
+  width: calc(var(--to) - var(--from));
+  background: linear-gradient(90deg, var(--ed-brand-soft), var(--ed-brand));
+  border-radius: 3px;
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.markerFrom { left: var(--from); background: #fff; border: 2px solid var(--ed-faint); }
+.markerTo { left: var(--to); background: var(--ed-brand); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ed-brand); }
+
+.trackScale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ed-mono);
+  font-size: 10px;
+  color: var(--ed-faint);
+}
+
+.bigDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ed-success, #047857);
+}
+
+.bigDelta svg { width: 28px; height: 28px; }
+
+.bigDeltaUnit { font-size: 16px; font-weight: 600; color: var(--ed-muted); }
+
+.outcomeNote {
+  font-family: var(--ed-sans);
+  font-size: 13px;
+  color: var(--ed-muted);
+}
+
+.fixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ed-ink);
+}
+
+.fixed svg { width: 26px; height: 26px; flex: none; color: var(--ed-success, #047857); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}

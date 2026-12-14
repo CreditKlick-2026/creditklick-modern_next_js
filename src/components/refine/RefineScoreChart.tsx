@@ -110,13 +110,13 @@ export function RefineScoreChart() {
             {
                 label: "Credit Score",
                 data: MILESTONES.map((m) => m.score),
-                borderColor: "#1f52db",
+                borderColor: "#155dfc",
                 borderWidth: 3.5,
                 pointBackgroundColor: MILESTONES.map((_, i) =>
-                    i === activeIdx ? "#1f52db" : "#ffffff"
+                    i === activeIdx ? "#155dfc" : "#ffffff"
                 ),
                 pointBorderColor: MILESTONES.map((_, i) =>
-                    i === activeIdx ? "#dbe8fd" : "#1f52db"
+                    i === activeIdx ? "#dbe8fd" : "#155dfc"
                 ),
                 pointBorderWidth: MILESTONES.map((_, i) => (i === activeIdx ? 4 : 2.5)),
                 pointRadius: MILESTONES.map((_, i) => (i === activeIdx ? 8 : 5)),
@@ -143,7 +143,7 @@ export function RefineScoreChart() {
             tooltip: {
                 backgroundColor: "#0f172a",
                 titleColor: "#f8fafc",
-                bodyColor: "#93c5fd",
+                bodyColor: "#93b8ff",
                 padding: 10,
                 cornerRadius: 8,
                 displayColors: false,

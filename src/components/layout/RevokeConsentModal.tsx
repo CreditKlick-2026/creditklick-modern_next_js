@@ -116,7 +116,7 @@ export function RevokeConsentModal({ isOpen, onClose }: RevokeConsentModalProps)
                                         <div className="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 flex items-start gap-3">
                                             <LogIn className="w-5 h-5 shrink-0 mt-0.5" />
                                             <p>
-                                                Please <Link href="/login" className="font-bold underline" onClick={onClose}>log in</Link> with your registered mobile number to withdraw consent.
+                                                Please <Link href="/?login=1" className="font-bold underline" onClick={onClose}>log in</Link> with your registered mobile number to withdraw consent.
                                                 If you cannot log in, raise a request on our <Link href="/grievance-redressal" className="font-bold underline" onClick={onClose}>grievance page</Link>.
                                             </p>
                                         </div>

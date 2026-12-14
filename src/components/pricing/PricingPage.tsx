@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buildCategories } from "./buildPlanCategories";
 import { type BillingCycle, isCustomPlan, maxYearlySaving, sortPlans } from "./pricingModel";
-import { PricingHero, PricingPlanCards, PricingCompare, PricingFaq, PricingCta } from "./PricingV2";
+import { PricingHero, PricingPlanCards, PricingCompare, PricingFaq } from "./PricingV2";
 import { defaultPricingPlans } from "./pricingPlansData";
 import shared from "./PricingV2/PricingShared.module.css";
 import layout from "./PricingV2/PricingLayout.module.css";
@@ -82,7 +82,6 @@ export default function PricingPage() {
             />
 
             <PricingFaq />
-            <PricingCta />
         </div>
     );
 }

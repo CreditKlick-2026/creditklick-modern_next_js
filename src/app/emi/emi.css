@@ -1,17 +1,19 @@
-/* EMI calculator page — plain CSS (project has no Tailwind build). Soft brand blue: #dbe8fd */
+/* EMI calculator page — editorial system (tokens in src/styles/editorial.css) */
 
 .emi {
-  --emi-soft: #dbe8fd;
-  --emi-softer: #eff5fe;
-  --emi-blue: #2563eb;
-  --emi-blue-dark: #1d4ed8;
-  --emi-navy: #1c398e;
-  --emi-ink: #0f172a;
-  --emi-slate: #475569;
-  --emi-muted: #64748b;
-  --emi-line: #e5eaf3;
+  --emi-soft: var(--ed-brand-soft, #dbe8fd);
+  --emi-tint: var(--ed-brand-tint, #f3f7ff);
+  --emi-blue: var(--ed-brand, #155dfc);
+  --emi-blue-dark: var(--ed-brand-hover, #0f4ad1);
+  --emi-ink: var(--ed-ink, #1c1b19);
+  --emi-ink-2: var(--ed-ink-2, #3f3d38);
+  --emi-muted: var(--ed-muted, #5b5953);
+  --emi-faint: var(--ed-faint, #87847d);
+  --emi-line: var(--ed-line, #e5e5e5);
+  --emi-line-strong: var(--ed-line-strong, #d4d4d4);
   min-height: 100vh;
-  background: #f8fafc;
+  font-family: var(--ed-sans);
+  background: var(--ed-paper, #ffffff);
   color: var(--emi-ink);
 }
 
@@ -21,76 +23,76 @@
 
 .emi-wrap {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--ed-max, 1200px);
   margin: 0 auto;
   padding: 0 16px;
 }
 
-@media (min-width: 640px) {
-  .emi-wrap { padding: 0 24px; }
+@media (min-width: 768px) {
+  .emi-wrap { padding: 0 32px; }
 }
 
 /* ---------- Hero ---------- */
 .emi-hero {
   position: relative;
   overflow: hidden;
-  padding: 40px 0 36px;
+  padding: 48px 0 36px;
   text-align: center;
-  background: linear-gradient(180deg, var(--emi-soft) 0%, var(--emi-softer) 70%, #f8fafc 100%);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.07) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(180deg, #fafafa 0%, #ffffff 85%);
 }
 
-.emi-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
-  pointer-events: none;
+@media (min-width: 768px) {
+  .emi-hero { padding: 64px 0 40px; }
 }
 
 .emi-hero > * { position: relative; }
 
 .emi-eyebrow {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid #c7d9fb;
-  color: var(--emi-blue);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 2px;
+  background: var(--ed-pill, #efefef);
+  color: #262626;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .emi-title {
-  margin: 14px 0 0;
-  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--emi-navy);
+  margin: 18px 0 0;
+  font-family: var(--ed-display);
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--emi-ink);
 }
+
+.emi-title span { color: var(--emi-blue); }
 
 .emi-lead {
-  margin: 8px auto 0;
+  margin: 14px auto 0;
   max-width: 560px;
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  line-height: 1.6;
-  color: var(--emi-slate);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--emi-muted);
 }
 
-/* ---------- Loan type tabs ---------- */
+/* ---------- Loan type tabs (segmented, editorial) ---------- */
 .emi-tabs {
   display: flex;
   justify-content: flex-start;
-  gap: 6px;
+  gap: 1px;
   width: fit-content;
   max-width: 100%;
-  margin: 24px auto 0;
-  padding: 6px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid var(--emi-soft);
+  margin: 28px auto 0;
+  border-radius: 2px;
+  background: var(--emi-line-strong);
+  border: 1px solid var(--emi-line-strong);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -99,31 +101,34 @@
 
 .emi-tab {
   flex-shrink: 0;
-  padding: 10px 18px;
+  height: 40px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--emi-slate);
-  font-size: 14px;
+  border-radius: 0;
+  background: #ffffff;
+  color: var(--emi-ink-2);
+  font-family: inherit;
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.emi-tab:hover { color: var(--emi-blue); background: var(--emi-softer); }
+.emi-tab:hover { color: var(--emi-blue); background: var(--emi-tint); }
 
-.emi-tab.is-active {
+.emi-tab.is-active,
+.emi-tab.is-active:hover {
   background: var(--emi-blue);
   color: #ffffff;
 }
 
 @media (max-width: 420px) {
-  .emi-tab { padding: 9px 12px; font-size: 13px; }
+  .emi-tab { padding: 0 12px; font-size: 13px; }
 }
 
 /* ---------- Main ---------- */
-.emi-main { padding: 28px 0 56px; }
+.emi-main { padding: 24px 0 72px; }
 
 .emi-grid {
   display: grid;
@@ -136,10 +141,11 @@
 
 .emi-card {
   min-width: 0;
-  padding: 20px;
-  border-radius: 18px;
+  padding: 22px;
+  border-radius: 2px;
   border: 1px solid var(--emi-line);
   background: #ffffff;
+  box-shadow: var(--ed-shadow-sm);
 }
 
 @media (min-width: 640px) {
@@ -153,10 +159,12 @@
 }
 
 .emi-card-title {
-  margin: 0 0 16px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--emi-navy);
+  margin: 0 0 18px;
+  font-family: var(--ed-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--emi-ink);
 }
 
 /* ---------- Sliders ---------- */
@@ -171,9 +179,9 @@
 }
 
 .emi-field-head label {
-  font-size: 0.95rem;
+  font-size: 14px;
   font-weight: 600;
-  color: #334155;
+  color: var(--emi-ink-2);
 }
 
 .emi-input {
@@ -181,35 +189,38 @@
   align-items: center;
   gap: 6px;
   color: var(--emi-muted);
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .emi-input input {
-  width: 8rem;
-  padding: 6px 10px;
-  border: 1px solid var(--emi-soft);
-  border-radius: 10px;
-  background: var(--emi-softer);
-  color: var(--emi-navy);
-  font-size: 0.95rem;
-  font-weight: 700;
+  width: 8.25rem;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--emi-line-strong);
+  border-radius: 2px;
+  background: #ffffff;
+  color: var(--emi-ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-align: right;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .emi-input input.is-short { width: 5rem; }
 
 .emi-input input:focus {
   border-color: var(--emi-blue);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(21, 93, 252, 0.14);
 }
 
 .emi-range {
   width: 100%;
-  height: 8px;
+  height: 6px;
   margin: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--emi-soft);
   -webkit-appearance: none;
   appearance: none;
@@ -219,21 +230,21 @@
 
 .emi-range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 3px solid #ffffff;
+  border: 2px solid #ffffff;
   background: var(--emi-blue);
-  box-shadow: 0 2px 6px rgba(28, 57, 142, 0.35);
+  box-shadow: 0 2px 6px rgba(21, 93, 252, 0.35);
 }
 
 .emi-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  border: 3px solid #ffffff;
+  border: 2px solid #ffffff;
   background: var(--emi-blue);
-  box-shadow: 0 2px 6px rgba(28, 57, 142, 0.35);
+  box-shadow: 0 2px 6px rgba(21, 93, 252, 0.35);
 }
 
 .emi-range:focus-visible {
@@ -244,9 +255,10 @@
 .emi-ticks {
   display: flex;
   justify-content: space-between;
-  margin-top: 6px;
+  margin-top: 8px;
+  font-family: var(--ed-mono, ui-monospace, monospace);
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--emi-faint);
 }
 
 /* ---------- Results ---------- */
@@ -262,73 +274,84 @@
 }
 
 .emi-donut {
-  width: 15rem;
+  width: 14.5rem;
   max-width: 100%;
   flex-shrink: 0;
 }
 
 .emi-stats {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   flex: 1;
   width: 100%;
 }
 
 .emi-stat {
   padding: 14px 16px;
-  border-radius: 14px;
-  background: #f8fafc;
+  border-radius: 2px;
+  background: var(--ed-canvas, #fafafa);
   border: 1px solid var(--emi-line);
 }
 
 .emi-stat p { margin: 0; }
-.emi-stat-label { font-size: 0.85rem; color: var(--emi-muted); }
-.emi-stat .emi-stat-value { margin-top: 2px; font-size: 1.2rem; font-weight: 700; color: var(--emi-ink); }
-
-.emi-stat--main {
-  background: var(--emi-soft);
-  border-color: #c7d9fb;
+.emi-stat-label { font-size: 13px; color: var(--emi-muted); }
+.emi-stat .emi-stat-value {
+  margin-top: 4px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--emi-ink);
 }
 
-.emi-stat--main .emi-stat-label { color: var(--emi-navy); }
-.emi-stat--main .emi-stat-value { font-size: 1.6rem; color: var(--emi-navy); }
+.emi-stat--main {
+  background: var(--emi-tint);
+  border-color: var(--emi-soft);
+}
+
+.emi-stat--main .emi-stat-label { color: var(--emi-blue); font-weight: 600; }
+.emi-stat--main .emi-stat-value { font-size: 1.65rem; color: var(--emi-blue); }
 
 .emi-chart { position: relative; height: 20rem; }
 
 /* ---------- Amortization table ---------- */
-.emi-table-wrap { overflow-x: auto; }
+.emi-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--emi-line);
+  border-radius: 2px;
+}
 
 .emi-table {
   width: 100%;
   min-width: 600px;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.9rem;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 
 .emi-table th {
-  padding: 12px 14px;
-  background: var(--emi-soft);
-  color: var(--emi-navy);
-  font-weight: 700;
+  padding: 12px 16px;
+  background: var(--emi-tint);
+  color: var(--emi-ink);
+  font-weight: 600;
   text-align: right;
+  border-bottom: 1px solid var(--emi-soft);
   white-space: nowrap;
 }
 
-.emi-table th:first-child { text-align: left; border-radius: 10px 0 0 10px; }
-.emi-table th:last-child { border-radius: 0 10px 10px 0; }
+.emi-table th:first-child { text-align: left; }
 
 .emi-table td {
-  padding: 12px 14px;
+  padding: 12px 16px;
   text-align: right;
-  color: #334155;
-  border-bottom: 1px solid #f1f5f9;
+  color: var(--emi-ink-2);
+  border-bottom: 1px solid var(--emi-line);
   white-space: nowrap;
 }
 
 .emi-table td:first-child { text-align: left; font-weight: 600; color: var(--emi-ink); }
-.emi-table tbody tr:nth-child(even) td { background: #fafcff; }
-.emi-table tbody tr:hover td { background: var(--emi-softer); }
+.emi-table tbody tr:last-child td { border-bottom: 0; }
+.emi-table tbody tr:hover td { background: var(--ed-canvas, #fafafa); }
 
 .emi-paid { color: var(--emi-blue); font-weight: 600; }
 
@@ -336,23 +359,5 @@
 .emi-cta {
   display: flex;
   justify-content: center;
-  margin-top: 28px;
+  margin-top: 32px;
 }
-
-.emi-cta a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 999px;
-  background: var(--emi-blue);
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.6);
-  transition: background 0.2s, transform 0.2s;
-}
-
-.emi-cta a:hover { background: var(--emi-blue-dark); transform: translateY(-2px); }
-.emi-cta svg { width: 18px; height: 18px; }

@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'AU Bank Credit Card Value Calculator',
         description: 'Discover how much you can save with AU Bank credit cards.',
-    }
+    },
+    alternates: {
+        canonical: '/calculator/au',
+    },
 }
 
 export default function AUCalculatorPage() {

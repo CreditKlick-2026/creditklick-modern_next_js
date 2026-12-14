@@ -31,7 +31,7 @@ export const IconApply = ({ active }: { active: boolean }) => (
         >
             <rect x="30" y="20" width="40" height="50" rx="4" fill="white" stroke="#E2E8F0" strokeWidth="2" filter="url(#shadow)" />
             {/* Header */}
-            <rect x="35" y="28" width="30" height="4" rx="2" fill="#3B82F6" />
+            <rect x="35" y="28" width="30" height="4" rx="2" fill="#3b7bff" />
             {/* Lines */}
             <rect x="35" y="38" width="20" height="3" rx="1.5" fill="#CBD5E1" />
             <rect x="35" y="46" width="30" height="3" rx="1.5" fill="#CBD5E1" />
@@ -122,7 +122,7 @@ export const IconValuation = ({ active }: { active: boolean }) => (
                 rotate: { duration: 2, repeat: Infinity, delay: 1 }
             }}
         >
-            <circle cx="60" cy="45" r="20" stroke="#3B82F6" strokeWidth="4" fill="rgba(255,255,255,0.4)" />
+            <circle cx="60" cy="45" r="20" stroke="#3b7bff" strokeWidth="4" fill="rgba(255,255,255,0.4)" />
             <line x1="48" y1="57" x2="35" y2="70" stroke="#1E293B" strokeWidth="6" strokeLinecap="round" />
 
             {/* Sparkle inside glass */}
@@ -141,7 +141,7 @@ export const IconApproval = ({ active }: { active: boolean }) => (
         <motion.path
             d="M50 10 L80 25 V50 C80 70 50 90 50 90 C50 90 20 70 20 50 V25 L50 10 Z"
             fill="#EFF6FF"
-            stroke="#3B82F6"
+            stroke="#3b7bff"
             strokeWidth="2"
             initial={{ scale: 0 }}
             animate={{ scale: active ? 1 : 0.8 }}
@@ -194,7 +194,7 @@ export const IconDisbursal = ({ active }: { active: boolean }) => (
         <rect x="32" y="25" width="36" height="55" fill="#334155" rx="1" />
 
         {/* Bank App Screen header */}
-        <rect x="32" y="25" width="36" height="15" fill="#3B82F6" rx="1" />
+        <rect x="32" y="25" width="36" height="15" fill="#3b7bff" rx="1" />
 
         {/* Incoming Money Animation */}
         <motion.g>

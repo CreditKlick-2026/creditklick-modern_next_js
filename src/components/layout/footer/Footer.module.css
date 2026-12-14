@@ -1,87 +1,136 @@
-/* Site footer — dark CTA band, then a warm-paper link grid and a legal bar. */
+/* Site footer, layout after doubletick.io: white page, ink text, small grey mono labels, a bordered
+   app strip, link columns + address, mono copyright row, and a flickering dotted wordmark band. */
 
-.footer { background: var(--ed-beige); color: var(--ed-ink); border-top: 1px solid var(--ed-beige-line); }
+.footer {
+  position: relative;
+  overflow: hidden;
+  color: var(--ed-ink);
+  background: var(--ed-paper, #fff);
+  border-top: 1px solid var(--ed-line);
+}
 
-.container { max-width: var(--ed-max); margin: 0 auto; padding: 0 16px; }
+.container { position: relative; z-index: 2; max-width: var(--ed-max); margin: 0 auto; padding: 0 16px; }
 @media (min-width: 768px) { .container { padding: 0 32px; } }
 
-/* CTA band */
-.cta { background: var(--ed-dark); color: #fff; }
-
-.ctaInner {
+.main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 48px 0;
+  gap: 32px;
+  padding: 40px 0 32px;
 }
 
-@media (min-width: 900px) {
-  .ctaInner { flex-direction: row; align-items: center; justify-content: space-between; padding: 56px 0; }
-}
+@media (min-width: 768px) { .main { gap: 40px; padding: 64px 0 40px; } }
 
-.ctaEyebrow {
+/* Small grey mono caps used for every heading in the footer */
+.label {
   font-family: var(--ed-mono);
   font-size: 12px;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ed-ondark-eyebrow);
+  color: var(--ed-faint);
 }
 
-.ctaTitle {
-  margin: 10px 0 0;
-  max-width: 620px;
-  font-family: var(--ed-serif);
-  font-weight: 400;
-  font-size: clamp(26px, 3.2vw, 36px);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+/* ── 1 · Brand + contact | trust ───────────────────────────────────────── */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.ctaTitle em { color: var(--ed-ondark-accent); }
-
-.ctaActions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-/* Link grid */
-.top {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  padding: 56px 0 40px;
+@media (min-width: 768px) {
+  .head { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
-@media (min-width: 1024px) {
-  .top { grid-template-columns: 1.2fr 3fr; gap: 56px; }
-}
+.headLeft { display: flex; flex-direction: column; gap: 16px; }
 
-.brand { display: flex; flex-direction: column; gap: 16px; max-width: 320px; }
+.logoLink { display: inline-flex; width: fit-content; }
 .logo { width: 120px; height: auto; }
+@media (min-width: 768px) { .logo { width: 150px; } }
 
-.address {
-  margin: 0;
-  font-family: var(--ed-mono);
-  font-size: 11.5px;
-  line-height: 1.7;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ed-muted);
+.contactLine {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--ed-sans);
+  font-size: 15px;
 }
 
-.socials { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 768px) {
+  .contactLine { flex-direction: row; align-items: center; gap: 10px; }
+}
 
-.social {
+.contactLink { color: var(--ed-ink); text-decoration: none; transition: color 0.15s ease; }
+.contactLink:hover { color: var(--ed-brand); }
+.slash { display: none; color: var(--ed-faint); }
+@media (min-width: 768px) { .slash { display: inline; } }
+
+.trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.trustItem {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
+  gap: 7px;
+  padding: 7px 11px;
+  font-family: var(--ed-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--ed-ink-2);
-  background: #fff;
-  border: 1px solid var(--ed-beige-line);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  background: var(--ed-canvas, #fafafa);
+  border: 1px solid var(--ed-line-strong, #d4d4d4);
+  border-radius: 2px;
 }
 
-.social:hover { color: var(--ed-brand); border-color: var(--ed-brand); }
-.social svg { width: 16px; height: 16px; }
+.trustItem svg { width: 14px; height: 14px; color: var(--ed-brand); }
+
+/* ── 2 · Mobile app strip ──────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--ed-line-strong, #d4d4d4);
+}
+
+@media (min-width: 768px) {
+  .app { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 24px 28px; }
+}
+
+.appText { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+.appCopy {
+  margin: 0;
+  font-family: var(--ed-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ed-ink);
+}
+
+.appGet { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+.storeBadge { display: inline-flex; transition: transform 0.2s ease; }
+.storeBadge:hover { transform: translateY(-1px); }
+.storeBadge img { display: block; width: 135px; height: 40px; }
+
+.qr {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ed-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ed-faint);
+}
+
+.qr img { display: block; padding: 2px; background: #fff; border: 1px solid var(--ed-line); }
+
+/* ── 3 · Link columns + address ────────────────────────────────────────── */
 
 .cols {
   display: grid;
@@ -89,65 +138,175 @@
   gap: 32px 24px;
 }
 
-@media (min-width: 768px) {
-  .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 900px) {
+  .cols { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 260px); gap: 24px; }
 }
 
-.colTitle {
-  margin: 0 0 14px;
-  font-family: var(--ed-mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ed-faint);
-}
+.col, .address { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 
 .link {
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--ed-ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-family: var(--ed-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ed-ink);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
-.link:hover { color: var(--ed-brand); text-decoration: underline; text-underline-offset: 3px; }
-.linkHighlight { color: var(--ed-brand); font-weight: 600; }
+.link:hover { color: var(--ed-brand); }
 
-/* Bottom bar */
+.badge {
+  padding: 1px 6px;
+  font-family: var(--ed-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ed-brand);
+  background: var(--ed-brand-tint);
+  border: 1px solid var(--ed-brand-soft);
+  border-radius: 2px;
+}
+
+.address { grid-column: 1 / -1; gap: 8px; font-style: normal; }
+@media (min-width: 900px) { .address { grid-column: auto; } }
+
+.address .label { margin-bottom: 8px; }
+
+.company {
+  font-family: var(--ed-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ed-ink);
+}
+
+.addressText {
+  font-family: var(--ed-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ed-ink);
+}
+
+/* ── 4 · Copyright + socials ───────────────────────────────────────────── */
+
 .bottom {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px 0 28px;
-  border-top: 1px solid var(--ed-beige-line);
-  font-size: 12.5px;
-  color: var(--ed-muted);
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--ed-line);
 }
 
-@media (min-width: 900px) {
-  .bottom { flex-direction: row; align-items: center; justify-content: space-between; }
+@media (min-width: 768px) {
+  .bottom { flex-direction: row; align-items: center; justify-content: space-between; padding: 28px 0; }
 }
 
-.legal { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.mono {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--ed-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ed-faint);
+}
 
-.legalLink {
+.bottomRight { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+
+.cookieBtn {
   padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
+  font-family: var(--ed-mono);
+  font-size: 13px;
   color: var(--ed-muted);
-  text-decoration: none;
+  background: none;
+  border: 0;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.legalLink:hover { color: var(--ed-brand); }
+.cookieBtn:hover { color: var(--ed-brand); }
+
+.socials { display: flex; align-items: center; gap: 20px; }
+
+.social {
+  display: inline-flex;
+  color: var(--ed-ink);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social:hover { color: var(--ed-brand); transform: scale(1.1); }
+.social svg { width: 20px; height: 20px; }
 
 .disclaimer {
   margin: 0;
-  padding: 0 0 28px;
+  padding: 0 0 8px;
+  max-width: 820px;
+  font-family: var(--ed-sans);
   font-size: 12px;
   line-height: 1.6;
   color: var(--ed-faint);
+}
+
+.link:focus-visible,
+.contactLink:focus-visible,
+.logoLink:focus-visible,
+.storeBadge:focus-visible,
+.social:focus-visible,
+.cookieBtn:focus-visible {
+  outline: 2px solid var(--ed-brand);
+  outline-offset: 2px;
+}
+
+/* ── 5 · Dotted wordmark band ──────────────────────────────────────────── */
+
+.band {
+  position: relative;
+  height: 180px;
+  margin-top: -8px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) { .band { height: 320px; } }
+
+/* White → transparent over the flickering dots, like the reference's canvas fade */
+.bandFade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  height: 45%;
+  background: linear-gradient(to bottom, var(--ed-paper, #fff), transparent);
+  pointer-events: none;
+}
+
+/* The wordmark is drawn in brand-blue dots and sits on the band's floor, cropped at the bottom */
+.wordmark {
+  position: absolute;
+  left: 50%;
+  bottom: -0.2em;
+  z-index: 2;
+  font-family: var(--ed-display);
+  font-size: clamp(72px, 18vw, 260px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  color: transparent;
+  background:
+    radial-gradient(circle, var(--ed-brand) 1.6px, transparent 1.9px) 0 0 / 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .contactLink, .social, .storeBadge, .cookieBtn { transition: none; }
+  .social:hover, .storeBadge:hover { transform: none; }
 }

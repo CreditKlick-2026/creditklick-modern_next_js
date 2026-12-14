@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useId } from "react";
+import { ShieldCheck, BadgePercent, Headset, FileCheck2 } from "lucide-react";
 import shared from "../PricingShared.module.css";
 import local from "./PricingHero.module.css";
-
-const styles = { ...shared, ...local };
 import { BillingToggle, AiAgentsSwitch } from "../BillingToggle";
 import type { BillingCycle } from "../../pricingModel";
-import { CircuitDecor } from "../CircuitDecor/CircuitDecor";
+
+const styles = { ...shared, ...local };
 
 interface PricingHeroProps {
     cycle: BillingCycle;
@@ -17,33 +17,36 @@ interface PricingHeroProps {
     savePct: number;
 }
 
+const FACTS = [
+    { Icon: FileCheck2, text: "Free credit report to start" },
+    { Icon: BadgePercent, text: "No setup or hidden fees" },
+    { Icon: Headset, text: "Dedicated credit expert" },
+    { Icon: ShieldCheck, text: "Consent-based & encrypted" },
+];
+
 export function PricingHero({ cycle, onCycleChange, includeAi, onIncludeAiChange, savePct }: PricingHeroProps) {
     const titleId = useId();
     return (
-        <>
-            <section className={styles.hero} aria-labelledby={titleId}>
-                <CircuitDecor side="left" />
-                <CircuitDecor side="right" />
-                <div className={styles.heroInner}>
-                    <div className={styles.eyebrowWrapper}>
-                        <span className={styles.eyebrow}>CREDITKLICK PLANS</span>
-                    </div>
-                    <h1 id={titleId} className={`${styles.serif} ${styles.heroTitle}`}>
-                        Transparent & Fair Pricing for Your Credit Health
-                    </h1>
-                    <p className={styles.heroSub}>
-                        Choose the right plan to monitor, repair, and boost your CIBIL score — with expert guidance every step of the way.
-                    </p>
-                    <div className={styles.heroControls}>
-                        <BillingToggle value={cycle} onChange={onCycleChange} savePct={savePct} />
-                        <div className={styles.heroAiSwitchWrapper}>
-                            <AiAgentsSwitch checked={includeAi} onChange={onIncludeAiChange} />
-                        </div>
-                    </div>
+        <section className={styles.hero} aria-labelledby={titleId}>
+            <div className={styles.heroInner}>
+                <span className={styles.eyebrow}>CreditKlick plans</span>
+                <h1 id={titleId} className={styles.heroTitle}>
+                    Transparent, fair pricing <em>for your credit health.</em>
+                </h1>
+                <p className={styles.heroSub}>
+                    Choose the right plan to monitor, repair and boost your credit score — with expert guidance every step of the way.
+                </p>
+                <div className={styles.heroControls}>
+                    <BillingToggle value={cycle} onChange={onCycleChange} savePct={savePct} />
+                    <AiAgentsSwitch checked={includeAi} onChange={onIncludeAiChange} />
                 </div>
-            </section>
-            <div className={styles.heroDotStrip} aria-hidden="true" />
-        </>
+                <ul className={styles.heroFacts}>
+                    {FACTS.map(({ Icon, text }) => (
+                        <li key={text}><Icon aria-hidden="true" />{text}</li>
+                    ))}
+                </ul>
+            </div>
+        </section>
     );
 }
 

@@ -1,0 +1,171 @@
+/* Security board: a bordered panel with masked data pills falling onto a dotted canvas,
+   and the four trust pillars as a ruled bar underneath (ported from the Wapine data-masking section) */
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  background: var(--ed-paper, #fff);
+  border: 1px solid var(--ed-line, #e5e5e5);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.06);
+  overflow: hidden;
+}
+
+.fade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56px;
+  background: linear-gradient(to bottom, #fff 20%, rgba(255, 255, 255, 0));
+  z-index: 10;
+  pointer-events: none;
+}
+
+.legend {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 11;
+  display: flex;
+  gap: 14px;
+  font-family: var(--ed-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ed-faint, #87847d);
+  pointer-events: none;
+}
+
+.legendItem { display: inline-flex; align-items: center; gap: 6px; }
+
+.dotYou,
+.dotCk {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.dotYou { background: #e5e5e5; border: 1px solid rgba(0, 0, 0, 0.08); }
+.dotCk { background: var(--ed-brand-soft); border: 1px solid var(--ed-brand); }
+
+/* Dotted canvas the pills fall into */
+.canvas {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background:
+    radial-gradient(rgba(115, 115, 115, 0.28) 0.75px, transparent 0.75px) 0 0 / 6px 6px,
+    #fff;
+  user-select: none;
+}
+
+@media (min-width: 640px) { .canvas { height: 320px; } }
+@media (min-width: 768px) { .canvas { height: 360px; } }
+
+.pill {
+  position: absolute;
+  white-space: nowrap;
+  padding: 5px 10px;
+  font-family: var(--ed-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(23, 23, 23, 0.06);
+  cursor: grab;
+  will-change: transform;
+  touch-action: none;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+@media (min-width: 640px) {
+  .pill { padding: 7px 14px; font-size: 13.5px; }
+}
+
+.pill:active { cursor: grabbing; }
+
+.pillYou {
+  color: var(--ed-ink, #1c1b19);
+  background: #e5e5e5;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.pillCk {
+  color: var(--ed-brand-deep, #0b3ea8);
+  background: var(--ed-brand-soft, #dbe8fd);
+  border: 1px solid rgba(21, 93, 252, 0.16);
+}
+
+.file { display: inline-flex; align-items: center; gap: 8px; }
+.fileIcon { flex: none; color: var(--ed-faint, #87847d); }
+
+/* Reduced motion (or physics failed): pills sit in a static pile at the bottom */
+.canvas[data-static] {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 56px 20px 20px;
+}
+.canvas[data-static] .pill {
+  position: static;
+  opacity: 1 !important;
+  cursor: default;
+}
+
+/* Trust pillars bar */
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ed-line, #e5e5e5);
+}
+
+@media (min-width: 640px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .pillars { grid-template-columns: repeat(4, 1fr); } }
+
+.pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+}
+
+/* Rules between cells: stacked → top border; 2-up → left on even + top from row 2; 4-up → left only */
+.pillar + .pillar { border-top: 1px solid var(--ed-line, #e5e5e5); }
+
+@media (min-width: 640px) {
+  .pillar + .pillar { border-top: none; }
+  .pillar:nth-child(even) { border-left: 1px solid var(--ed-line, #e5e5e5); }
+  .pillar:nth-child(n + 3) { border-top: 1px solid var(--ed-line, #e5e5e5); }
+}
+
+@media (min-width: 1024px) {
+  .pillar:nth-child(n + 3) { border-top: none; }
+  .pillar + .pillar { border-left: 1px solid var(--ed-line, #e5e5e5); }
+}
+
+.pillarText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+.pillarTitle {
+  font-family: var(--ed-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ed-ink, #1c1b19);
+}
+
+.pillarSub {
+  font-family: var(--ed-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ed-muted, #5b5953);
+}

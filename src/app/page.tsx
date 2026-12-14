@@ -1,15 +1,17 @@
 import { Metadata } from 'next'
 import {
-  HomeHero,
   HomeServices,
   HomeHowItWorks,
   HomeReportShowcase,
-  HomeApp,
   HomeTestimonials,
   HomeSecurity,
+  HomeLoanOffers,
   HomeFaq,
 } from '@/components/home-v2'
 import { getAIOKnowledgeGraphSchema, getAEOFAQSchema } from '@/lib/seo'
+import { SectionGap } from '@/components/editorial/SectionGap'
+import HeroBanner from '@/components/home/HeroBanner'
+import AppDownload from '@/components/home/app-download'
 
 // Dynamic rendering
 export const dynamic = 'auto'
@@ -49,13 +51,28 @@ export default function HomePage() {
           __html: JSON.stringify(faqSchema),
         }}
       />
-      <HomeHero />
-      <HomeServices />
-      <HomeHowItWorks />
+      {/* Animated Lottie hero banner (desktop + mobile versions) */}
+      <div id="hero">
+        <HeroBanner />
+      </div>
+      <SectionGap />
+      {/* The product first (like a feature tour), then what it solves */}
       <HomeReportShowcase />
-      <HomeApp />
+      <SectionGap />
+      <HomeServices />
+      <SectionGap />
+      <HomeHowItWorks />
+      <SectionGap />
+      {/* Personal loan offers via CashKaro / Great.Cards */}
+      <HomeLoanOffers />
+      <SectionGap />
+      {/* Download The CreditKlick App: pitch + 3D phone + QR card */}
+      <AppDownload />
+      <SectionGap />
       <HomeTestimonials />
+      <SectionGap />
       <HomeSecurity />
+      <SectionGap />
       <HomeFaq />
     </>
   )

@@ -23,7 +23,7 @@ export default function OpengraphImage() {
                         style={{
                             display: 'flex',
                             alignSelf: 'flex-start',
-                            background: '#1d5fc9',
+                            background: '#155dfc',
                             color: '#ffffff',
                             fontSize: 26,
                             fontWeight: 700,
@@ -34,13 +34,13 @@ export default function OpengraphImage() {
                     >
                         ABOUT US
                     </div>
-                    <div style={{ display: 'flex', marginTop: 28, fontSize: 76, fontWeight: 800, color: '#142c52', lineHeight: 1.05 }}>
+                    <div style={{ display: 'flex', marginTop: 28, fontSize: 76, fontWeight: 800, color: '#0b1f4d', lineHeight: 1.05 }}>
                         The CreditKlick Story
                     </div>
-                    <div style={{ display: 'flex', marginTop: 24, fontSize: 34, color: '#19468f', maxWidth: 620 }}>
+                    <div style={{ display: 'flex', marginTop: 24, fontSize: 34, color: '#0b3ea8', maxWidth: 620 }}>
                         We make finance easy, convenient &amp; transparent.
                     </div>
-                    <div style={{ display: 'flex', marginTop: 40, fontSize: 26, color: '#1d5fc9', fontWeight: 700 }}>
+                    <div style={{ display: 'flex', marginTop: 40, fontSize: 26, color: '#155dfc', fontWeight: 700 }}>
                         creditklick.com
                     </div>
                 </div>
@@ -56,15 +56,15 @@ export default function OpengraphImage() {
                             padding: 36,
                             borderRadius: 40,
                             background: '#ffffff',
-                            boxShadow: '0 30px 60px rgba(20, 44, 82, 0.18)',
+                            boxShadow: '0 30px 60px rgba(11, 31, 77, 0.18)',
                         }}
                     >
                         <svg width="240" height="130" viewBox="0 0 240 130">
-                            <path d="M20 120a100 100 0 0 1 200 0" fill="none" stroke="#ebf2fe" strokeWidth="22" strokeLinecap="round" />
-                            <path d="M20 120a100 100 0 0 1 180-60" fill="none" stroke="#1d5fc9" strokeWidth="22" strokeLinecap="round" />
+                            <path d="M20 120a100 100 0 0 1 200 0" fill="none" stroke="#f3f7ff" strokeWidth="22" strokeLinecap="round" />
+                            <path d="M20 120a100 100 0 0 1 180-60" fill="none" stroke="#155dfc" strokeWidth="22" strokeLinecap="round" />
                         </svg>
-                        <div style={{ display: 'flex', marginTop: -50, fontSize: 64, fontWeight: 800, color: '#142c52' }}>780</div>
-                        <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: '#1d5fc9', letterSpacing: 2 }}>EXCELLENT</div>
+                        <div style={{ display: 'flex', marginTop: -50, fontSize: 64, fontWeight: 800, color: '#0b1f4d' }}>780</div>
+                        <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: '#155dfc', letterSpacing: 2 }}>EXCELLENT</div>
                         <div style={{ display: 'flex', flexDirection: 'column', width: '100%', marginTop: 28 }}>
                             {[170, 130, 90].map((w, i) => (
                                 <div
@@ -75,11 +75,11 @@ export default function OpengraphImage() {
                                         marginTop: i === 0 ? 0 : 12,
                                         padding: 12,
                                         borderRadius: 16,
-                                        background: i === 0 ? '#dbe8fd' : '#f5f9ff',
+                                        background: i === 0 ? '#dbe8fd' : '#f3f7ff',
                                     }}
                                 >
-                                    <div style={{ display: 'flex', width: 28, height: 28, borderRadius: 8, background: i === 0 ? '#1d5fc9' : '#dbe8fd' }} />
-                                    <div style={{ display: 'flex', marginLeft: 14, width: w, height: 12, borderRadius: 6, background: i === 0 ? '#1d5fc9' : '#dbe8fd' }} />
+                                    <div style={{ display: 'flex', width: 28, height: 28, borderRadius: 8, background: i === 0 ? '#155dfc' : '#dbe8fd' }} />
+                                    <div style={{ display: 'flex', marginLeft: 14, width: w, height: 12, borderRadius: 6, background: i === 0 ? '#155dfc' : '#dbe8fd' }} />
                                 </div>
                             ))}
                         </div>

@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'IDFC FIRST Bank Credit Card Value Calculator | CreditKlick',
         description: 'Discover how much you can save with IDFC FIRST Bank credit cards.',
-    }
+    },
+    alternates: {
+        canonical: '/calculator/idfc',
+    },
 }
 
 export default function IDFCCalculatorPage() {

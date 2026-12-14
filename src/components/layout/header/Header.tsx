@@ -33,8 +33,25 @@ const NAV: NavLink[] = [
   { label: "Personal Loan", href: "/loan/personal-loan" },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
+  { label: "Media", href: "/media" },
   { label: "About", href: "/about" },
 ];
+
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.creditklick.creditklick";
+
+function PlayStoreBadge({ className }: { className?: string }) {
+  return (
+    <a
+      href={PLAY_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      aria-label="Get the CreditKlick app on Google Play"
+    >
+      <Image src="/images/play-store-icon.svg" alt="Get it on Google Play" width={120} height={36} />
+    </a>
+  );
+}
 
 const CALCULATORS = [
   { label: "EMI Calculator", href: "/emi", Icon: Calculator },
@@ -65,6 +82,17 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // /login no longer exists: old /login links redirect to /?login=1, which opens the login popup here
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("login") !== "1") return;
+    // opened from a callback (not synchronously in the effect body)
+    if (!Cookies.get("user")) window.setTimeout(() => setShowLoginModal(true), 0);
+    params.delete("login");
+    const qs = params.toString();
+    router.replace(pathname + (qs ? `?${qs}` : ""), { scroll: false });
+  }, [pathname, router]);
 
   // Re-read the session cookie and close every menu on navigation
   useEffect(() => {
@@ -110,7 +138,7 @@ export function Header() {
       <header className={cx(s.header, (scrolled || sheetOpen) && s.scrolled)}>
         <div className={s.inner}>
           <Link href="/" className={s.logoLink} aria-label="CreditKlick home">
-            <Image src="/images/Logo.avif" alt="CreditKlick" width={160} height={42} className={s.logo} priority />
+            <Image src="/images/creditklick-logo.avif" alt="CreditKlick" width={512} height={256} className={s.logo} priority />
           </Link>
 
           {/* Desktop navigation */}
@@ -173,6 +201,7 @@ export function Header() {
 
           {/* Desktop right side */}
           <div className={s.right}>
+            <PlayStoreBadge className={s.playBadge} />
             {isLoggedIn ? (
               <div
                 className={s.navItem}
@@ -200,7 +229,7 @@ export function Header() {
                 )}
               </div>
             ) : (
-              <Link href="/login" className={s.loginLink}>Log in</Link>
+              <button type="button" onClick={() => setShowLoginModal(true)} className={s.loginLink}>Log in</button>
             )}
             <EdButton href="/credit-score" small>
               Check free score
@@ -251,7 +280,7 @@ export function Header() {
                 </div>
               )}
             </li>
-            {[...NAV.slice(3), { label: "Media", href: "/media" }].map((item) => (
+            {NAV.slice(3).map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={cx(s.sheetLink, isActive(pathname, item.href) && s.sheetLinkActive)}>
                   {item.label}
@@ -267,6 +296,7 @@ export function Header() {
           </ul>
 
           <div className={s.sheetFoot}>
+            <PlayStoreBadge className={s.sheetPlayBadge} />
             <EdButton href="/credit-score">Check free credit score</EdButton>
             {isLoggedIn ? (
               <button type="button" onClick={handleLogout} className={cx(ed.btn, ed.btnOutline)}>

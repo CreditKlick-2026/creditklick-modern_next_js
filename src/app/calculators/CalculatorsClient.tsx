@@ -1,12 +1,14 @@
 "use client"
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
     ArrowRight, Calculator, CreditCard, Landmark, Search, Zap, BadgeIndianRupee,
     SlidersHorizontal, ShieldCheck, Gift, ShoppingBag, Percent, Wallet, ChevronDown, Sparkles,
 } from 'lucide-react'
+import { Section, SectionHeader } from '@/components/editorial'
+import { SectionGap } from '@/components/editorial/SectionGap'
 import { HomeEmiCalculator } from '@/components/home/calculator/HomeEmiCalculator'
 import './calculators.css'
 
@@ -19,7 +21,6 @@ const calculators = [
         category: 'Loans' as const,
         description: 'Work out the monthly EMI, total interest and repayment schedule for any loan.',
         icon: Calculator,
-        accent: 'cp-acc-blue',
         tag: 'Most used',
     },
     {
@@ -28,7 +29,6 @@ const calculators = [
         category: 'Credit Cards' as const,
         description: 'See how much value your AU Bank credit card returns on your monthly spends.',
         icon: CreditCard,
-        accent: 'cp-acc-orange',
     },
     {
         title: 'IDFC FIRST Card Value Calculator',
@@ -36,7 +36,6 @@ const calculators = [
         category: 'Credit Cards' as const,
         description: 'Estimate the rewards and savings you earn with an IDFC FIRST credit card.',
         icon: Gift,
-        accent: 'cp-acc-rose',
     },
     {
         title: 'SBI SimplySAVE Value Calculator',
@@ -44,7 +43,6 @@ const calculators = [
         category: 'Credit Cards' as const,
         description: 'Calculate reward points on dining, groceries and movies with SBI SimplySAVE.',
         icon: Wallet,
-        accent: 'cp-acc-indigo',
     },
     {
         title: 'SBI SimplyCLICK Value Calculator',
@@ -52,7 +50,6 @@ const calculators = [
         category: 'Credit Cards' as const,
         description: 'Find out what your online shopping earns you with SBI SimplyCLICK.',
         icon: ShoppingBag,
-        accent: 'cp-acc-cyan',
     },
     {
         title: 'YES Bank Card Value Calculator',
@@ -60,7 +57,6 @@ const calculators = [
         category: 'Credit Cards' as const,
         description: 'Measure the real value of your YES Bank credit card rewards.',
         icon: Percent,
-        accent: 'cp-acc-violet',
     },
 ]
 
@@ -110,111 +106,51 @@ export default function CalculatorsClient() {
     return (
         <div className="cp">
             {/* Header & Filter Controls */}
-            <div className="cp-wrap" style={{ paddingTop: '44px', paddingBottom: '28px', textAlign: 'center' }}>
-                <h1 style={{
-                    fontSize: 'clamp(2rem, 4vw, 2.75rem)',
-                    fontWeight: 800,
-                    color: 'var(--cp-blue-900)',
-                    margin: 0,
-                    letterSpacing: '-0.02em',
-                }}>
-                    Finance Calculators &amp; Tools
-                </h1>
-                <p style={{
-                    fontSize: '15px',
-                    color: 'var(--cp-slate-600)',
-                    marginTop: '8px',
-                    marginBottom: '24px',
-                    maxWidth: '560px',
-                    marginInline: 'auto',
-                }}>
-                    Plan loan EMIs, calculate credit card reward savings, and make informed financial decisions.
-                </p>
-
-                {/* Search Bar & Tabs Container */}
-                <div style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: '16px',
-                    maxWidth: '520px',
-                    margin: '0 auto',
-                }}>
-                    {/* Search Bar */}
-                    <div style={{
-                        position: 'relative',
-                        width: '100%',
-                    }}>
-                        <Search style={{
-                            position: 'absolute',
-                            left: '14px',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            width: '16px',
-                            height: '16px',
-                            color: '#64748b',
-                            pointerEvents: 'none',
-                        }} />
-                        <input
-                            type="text"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search calculators (e.g. EMI, AU, SBI)..."
-                            aria-label="Search calculators"
-                            style={{
-                                width: '100%',
-                                padding: '11px 16px 11px 42px',
-                                fontSize: '14px',
-                                border: '1px solid #cbd5e1',
-                                borderRadius: '0px',
-                                outline: 'none',
-                                backgroundColor: '#fff',
-                                color: '#0f172a',
-                                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
-                            }}
-                        />
+            <header className="cp-hero">
+                <div className="cp-wrap">
+                    <div className="cp-hero-head">
+                        <span className="cp-eyebrow">Finance tools</span>
+                        <h1 className="cp-title">
+                            Finance calculators <span>&amp; tools.</span>
+                        </h1>
+                        <p className="cp-lead">
+                            Plan loan EMIs, calculate credit card reward savings, and make informed financial decisions.
+                        </p>
                     </div>
 
-                    {/* Category Tabs */}
-                    <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px',
-                        flexWrap: 'wrap',
-                        width: '100%',
-                    }}>
-                        {categories.map(({ name, icon: Icon }) => {
-                            const isActive = category === name;
-                            return (
-                                <button
-                                    key={name}
-                                    type="button"
-                                    onClick={() => setCategory(name)}
-                                    style={{
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '6px',
-                                        padding: '8px 16px',
-                                        fontSize: '13px',
-                                        fontWeight: 600,
-                                        borderRadius: '0px',
-                                        border: isActive ? '1px solid #155dfc' : '1px solid #cbd5e1',
-                                        backgroundColor: isActive ? '#155dfc' : '#ffffff',
-                                        color: isActive ? '#ffffff' : '#475569',
-                                        cursor: 'pointer',
-                                        transition: 'all 0.15s ease',
-                                        boxShadow: isActive ? '0 2px 6px rgba(21, 93, 252, 0.2)' : 'none',
-                                    }}
-                                >
-                                    <Icon style={{ width: '14px', height: '14px' }} />
-                                    <span>{name}</span>
-                                </button>
-                            );
-                        })}
+                    <div className="cp-controls">
+                        <div className="cp-search">
+                            <Search aria-hidden="true" />
+                            <input
+                                type="text"
+                                value={query}
+                                onChange={(e) => setQuery(e.target.value)}
+                                placeholder="Search calculators (e.g. EMI, AU, SBI)..."
+                                aria-label="Search calculators"
+                            />
+                        </div>
+
+                        <div className="cp-tabs" role="tablist" aria-label="Calculator categories">
+                            {categories.map(({ name, icon: Icon }) => {
+                                const isActive = category === name
+                                return (
+                                    <button
+                                        key={name}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={isActive}
+                                        onClick={() => setCategory(name)}
+                                        className={`cp-tab${isActive ? ' is-active' : ''}`}
+                                    >
+                                        <Icon aria-hidden="true" />
+                                        <span>{name}</span>
+                                    </button>
+                                )
+                            })}
+                        </div>
                     </div>
                 </div>
-            </div>
+            </header>
 
             {/* Calculators */}
             <section id="all-calculators" className="cp-list">
@@ -225,24 +161,25 @@ export default function CalculatorsClient() {
                                 <motion.div
                                     key={calc.link}
                                     layout
-                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    initial={{ opacity: 0, scale: 0.97 }}
                                     animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.95 }}
-                                    transition={{ duration: 0.25 }}
+                                    exit={{ opacity: 0, scale: 0.97 }}
+                                    transition={{ duration: 0.2 }}
                                 >
                                     <Link href={calc.link} className="cp-card">
-                                        <div className={`cp-card-glow ${calc.accent}`} />
                                         <div className="cp-card-top">
-                                            <div className={`cp-card-icon ${calc.accent}`}>
-                                                <calc.icon />
+                                            <div className="cp-card-icon">
+                                                <calc.icon aria-hidden="true" />
                                             </div>
-                                            {calc.tag && <span className="cp-tag">{calc.tag}</span>}
+                                            <div className="cp-card-badges">
+                                                <span className="cp-cat-tag">{calc.category}</span>
+                                                {calc.tag && <span className="cp-tag">{calc.tag}</span>}
+                                            </div>
                                         </div>
-                                        <p className="cp-card-cat">{calc.category}</p>
                                         <h2>{calc.title}</h2>
                                         <p className="cp-card-desc">{calc.description}</p>
                                         <span className="cp-card-link">
-                                            Calculate now <ArrowRight />
+                                            Calculate now <ArrowRight aria-hidden="true" />
                                         </span>
                                     </Link>
                                 </motion.div>
@@ -261,81 +198,90 @@ export default function CalculatorsClient() {
                 </div>
             </section>
 
+            <SectionGap />
+
             {/* Interactive Loan EMI Calculator */}
-            <section className="cp-section cp-section--white" id="interactive-loan-calculator">
-                <div className="cp-wrap">
-                    <div className="cp-head" style={{ marginBottom: '1.5rem' }}>
-                        <h2 className="cp-h2">Multi-Loan EMI Calculator</h2>
-                        <p>Calculate and plan your Personal, Home, and Car loan EMIs instantly with interactive sliders and visual breakdown.</p>
-                    </div>
-                    <HomeEmiCalculator />
-                </div>
-            </section>
+            <Section tone="beige" id="interactive-loan-calculator">
+                <SectionHeader
+                    eyebrow="EMI calculator"
+                    title="Multi-Loan"
+                    accent="EMI calculator."
+                    subtitle="Calculate and plan your Personal, Home, and Car loan EMIs instantly with interactive sliders and visual breakdown."
+                />
+                <HomeEmiCalculator />
+            </Section>
+
+            <SectionGap />
 
             {/* Why use */}
-            <section className="cp-section cp-section--white">
-                <div className="cp-wrap">
-                    <div className="cp-head">
-                        <h2 className="cp-h2">Why use CreditKlick calculators?</h2>
-                        <p>Know the numbers before you borrow or pick a card, so you can decide with confidence.</p>
-                    </div>
-                    <div className="cp-benefits">
-                        {benefits.map((b, i) => (
-                            <motion.div
-                                key={b.title}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.08 }}
-                                className="cp-benefit"
-                            >
-                                <div className="cp-benefit-icon">
-                                    <b.icon />
-                                </div>
-                                <h3>{b.title}</h3>
-                                <p>{b.text}</p>
-                            </motion.div>
-                        ))}
-                    </div>
+            <Section>
+                <SectionHeader
+                    eyebrow="Why CreditKlick"
+                    title="Why use CreditKlick"
+                    accent="calculators?"
+                    subtitle="Know the numbers before you borrow or pick a card, so you can decide with confidence."
+                />
+                <div className="cp-benefits">
+                    {benefits.map((b, i) => (
+                        <motion.div
+                            key={b.title}
+                            initial={{ opacity: 0, y: 16 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.06 }}
+                            className="cp-benefit"
+                        >
+                            <span className="cp-benefit-index" aria-hidden="true">0{i + 1}</span>
+                            <div className="cp-benefit-icon">
+                                <b.icon aria-hidden="true" />
+                            </div>
+                            <h3>{b.title}</h3>
+                            <p>{b.text}</p>
+                        </motion.div>
+                    ))}
                 </div>
-            </section>
+            </Section>
+
+            <SectionGap />
 
             {/* FAQ */}
-            <section className="cp-section">
-                <div className="cp-wrap">
-                    <h2 className="cp-h2">Frequently asked questions</h2>
-                    <div className="cp-faq">
-                        {faqs.map((f, i) => {
-                            const open = openFaq === i
-                            return (
-                                <div key={f.q} className="cp-faq-item">
-                                    <button
-                                        type="button"
-                                        aria-expanded={open}
-                                        onClick={() => setOpenFaq(open ? null : i)}
-                                        className="cp-faq-q"
-                                    >
-                                        {f.q}
-                                        <ChevronDown className={open ? 'is-open' : ''} />
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {open && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                transition={{ duration: 0.25 }}
-                                            >
-                                                <p className="cp-faq-a">{f.a}</p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            )
-                        })}
-                    </div>
+            <Section tone="beige">
+                <SectionHeader
+                    eyebrow="FAQ"
+                    title="Frequently asked"
+                    accent="questions."
+                />
+                <div className="cp-faq">
+                    {faqs.map((f, i) => {
+                        const open = openFaq === i
+                        return (
+                            <div key={f.q} className="cp-faq-item">
+                                <button
+                                    type="button"
+                                    aria-expanded={open}
+                                    onClick={() => setOpenFaq(open ? null : i)}
+                                    className="cp-faq-q"
+                                >
+                                    {f.q}
+                                    <ChevronDown className={open ? 'is-open' : ''} aria-hidden="true" />
+                                </button>
+                                <AnimatePresence initial={false}>
+                                    {open && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: 'auto', opacity: 1 }}
+                                            exit={{ height: 0, opacity: 0 }}
+                                            transition={{ duration: 0.25 }}
+                                        >
+                                            <p className="cp-faq-a">{f.a}</p>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        )
+                    })}
                 </div>
-            </section>
+            </Section>
         </div>
     )
 }

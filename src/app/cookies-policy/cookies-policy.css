@@ -1,19 +1,21 @@
-/* Cookies Policy page — plain CSS (project has no Tailwind build).
-   Brand: #155dfc (primary) and #dbe8fd (soft). */
+/* Cookies Policy page — editorial system (tokens in src/styles/editorial.css) */
 
 .cp-pol {
-  --pol-primary: #155dfc;
-  --pol-primary-dark: #0f4ad1;
-  --pol-soft: #dbe8fd;
-  --pol-tint: #f3f7ff;
-  --pol-ink: #0f1f4b;
-  --pol-text: #334155;
-  --pol-muted: #64748b;
-  --pol-line: #e2e8f0;
-  background: #ffffff;
+  --pol-primary: var(--ed-brand, #155dfc);
+  --pol-primary-dark: var(--ed-brand-hover, #0f4ad1);
+  --pol-soft: var(--ed-brand-soft, #dbe8fd);
+  --pol-tint: var(--ed-brand-tint, #f3f7ff);
+  --pol-ink: var(--ed-ink, #1c1b19);
+  --pol-text: var(--ed-ink-2, #3f3d38);
+  --pol-muted: var(--ed-muted, #5b5953);
+  --pol-faint: var(--ed-faint, #87847d);
+  --pol-line: var(--ed-line, #e5e5e5);
+  --pol-line-strong: var(--ed-line-strong, #d4d4d4);
+  font-family: var(--ed-sans);
+  background: var(--ed-paper, #ffffff);
   color: var(--pol-ink);
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .cp-pol *,
@@ -39,80 +41,82 @@
 
 .pol-wrap {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--ed-max, 1200px);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  .pol-wrap { padding: 0 32px; }
 }
 
 /* ---------- Hero ---------- */
 
 .pol-hero {
-  background: var(--pol-soft);
-  padding: 2.75rem 0 2.5rem;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.07) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(180deg, #fafafa 0%, #ffffff 85%);
+  padding: 48px 0 36px;
   text-align: center;
 }
 
-.pol-hero-icon {
-  display: inline-flex;
-  width: 3.25rem;
-  height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1rem;
-  background: #ffffff;
-  color: var(--pol-primary);
-}
-
-.pol-hero-icon svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-
 .pol-eyebrow {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--pol-primary);
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #262626;
+  background: var(--ed-pill, #efefef);
+  border-radius: 2px;
 }
 
 .pol-hero h1 {
-  margin-top: 0.4rem;
-  font-size: 2rem;
-  line-height: 1.15;
-  font-weight: 800;
+  margin-top: 18px;
+  font-family: var(--ed-display);
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
   color: var(--pol-ink);
+}
+
+.pol-hero h1 span {
+  color: var(--pol-primary);
 }
 
 .pol-hero-sub {
   max-width: 38rem;
-  margin: 0.75rem auto 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--pol-text);
+  margin: 14px auto 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--pol-muted);
 }
 
 .pol-updated {
   display: inline-block;
-  margin-top: 1.1rem;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
+  margin-top: 16px;
+  padding: 4px 10px;
+  border: 1px solid var(--pol-line);
+  border-radius: 2px;
   background: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--pol-muted);
+  font-family: var(--ed-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--pol-faint);
 }
 
 /* ---------- Body: TOC + content ---------- */
 
 .pol-body {
-  padding: 2.5rem 0 4rem;
+  padding: 24px 0 72px;
 }
 
 .pol-layout {
   display: grid;
-  gap: 2rem;
+  gap: 24px;
 }
 
 .pol-toc {
@@ -121,14 +125,14 @@
 
 .pol-content {
   display: grid;
-  gap: 1.25rem;
+  gap: 16px;
   min-width: 0;
 }
 
 .pol-section {
   scroll-margin-top: 6rem;
-  padding: 1.5rem;
-  border-radius: 1.1rem;
+  padding: 24px;
+  border-radius: 2px;
   border: 1px solid var(--pol-line);
   background: #ffffff;
 }
@@ -136,29 +140,33 @@
 .pol-section h2 {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 1.2rem;
-  font-weight: 800;
+  gap: 12px;
+  font-family: var(--ed-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--pol-ink);
 }
 
 .pol-num {
   display: inline-flex;
   flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 6px;
   align-items: center;
   justify-content: center;
-  border-radius: 0.6rem;
-  background: var(--pol-soft);
-  color: var(--pol-primary);
-  font-size: 0.85rem;
-  font-weight: 800;
+  border-radius: 2px;
+  background: var(--pol-primary);
+  color: #ffffff;
+  font-family: var(--ed-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .pol-section > p {
-  margin-top: 0.85rem;
-  font-size: 0.98rem;
+  margin-top: 12px;
+  font-size: 15px;
   line-height: 1.7;
   color: var(--pol-text);
 }
@@ -168,85 +176,88 @@
   color: var(--pol-primary);
 }
 
-/* cookie purpose cards */
+/* cookie purpose cards (editorial hairline grid) */
 .pol-kinds {
   display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 1px;
+  margin-top: 16px;
+  background: var(--pol-line);
+  border: 1px solid var(--pol-line);
 }
 
 .pol-kind {
   display: flex;
-  gap: 0.85rem;
-  padding: 1rem;
-  border-radius: 0.9rem;
-  background: var(--pol-tint);
+  gap: 14px;
+  padding: 18px;
+  background: #ffffff;
 }
 
 .pol-kind-icon {
   display: flex;
   flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
-  border-radius: 0.7rem;
-  background: var(--pol-soft);
+  border-radius: 2px;
+  background: var(--pol-tint);
+  border: 1px solid var(--pol-soft);
   color: var(--pol-primary);
 }
 
 .pol-kind-icon svg {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 18px;
+  height: 18px;
 }
 
 .pol-kind h3 {
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-family: var(--ed-display);
+  font-size: 15.5px;
+  font-weight: 600;
   color: var(--pol-ink);
 }
 
 .pol-kind p {
-  margin-top: 0.2rem;
-  font-size: 0.9rem;
+  margin-top: 4px;
+  font-size: 14px;
   line-height: 1.55;
-  color: var(--pol-text);
+  color: var(--pol-muted);
 }
 
 /* cookie table */
 .pol-table {
   width: 100%;
-  margin-top: 1rem;
-  border-collapse: separate;
-  border-spacing: 0;
+  margin-top: 16px;
+  border-collapse: collapse;
   border: 1px solid var(--pol-line);
-  border-radius: 0.9rem;
-  overflow: hidden;
-  font-size: 0.92rem;
+  border-radius: 2px;
+  font-size: 14.5px;
 }
 
 .pol-table th {
-  padding: 0.8rem 1rem;
-  background: var(--pol-soft);
+  padding: 12px 16px;
+  background: var(--pol-tint);
   color: var(--pol-ink);
-  font-weight: 700;
+  font-weight: 600;
   text-align: left;
+  border-bottom: 1px solid var(--pol-soft);
 }
 
 .pol-table td {
-  padding: 0.85rem 1rem;
+  padding: 13px 16px;
   border-top: 1px solid var(--pol-line);
   color: var(--pol-text);
   vertical-align: top;
 }
 
 .pol-table code {
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.4rem;
+  padding: 2px 7px;
+  border-radius: 2px;
   background: var(--pol-tint);
+  border: 1px solid var(--pol-soft);
   color: var(--pol-primary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85rem;
+  font-family: var(--ed-mono, ui-monospace, monospace);
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -269,17 +280,17 @@
   }
 
   .pol-table tr {
-    margin-bottom: 0.6rem;
-    padding: 0.4rem 0;
+    margin-bottom: 10px;
+    padding: 6px 0;
     border: 1px solid var(--pol-line);
-    border-radius: 0.8rem;
+    border-radius: 2px;
   }
 
   .pol-table td {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.45rem 0.9rem;
+    gap: 16px;
+    padding: 8px 14px;
     border-top: 0;
     text-align: right;
   }
@@ -295,18 +306,20 @@
 .pol-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.1rem;
-  padding: 0.75rem 1.25rem;
-  border: 0;
-  border-radius: 0.75rem;
+  gap: 8px;
+  margin-top: 16px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--pol-primary-dark);
+  border-radius: 2px;
   background: var(--pol-primary);
   color: #ffffff;
   font: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s;
+  box-shadow: 0 1px 3px rgba(21, 93, 252, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: background-color 0.15s ease;
 }
 
 .pol-btn:hover {
@@ -319,41 +332,44 @@
 }
 
 .pol-btn svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 16px;
+  height: 16px;
 }
 
 .pol-mail {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding: 0.7rem 1.1rem;
-  border-radius: 0.75rem;
-  background: var(--pol-soft);
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--pol-soft);
+  border-radius: 2px;
+  background: var(--pol-tint);
   color: var(--pol-primary);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pol-mail:hover {
+  background: var(--pol-soft);
+  border-color: var(--pol-primary);
 }
 
 .pol-mail svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 16px;
+  height: 16px;
 }
 
 /* ---------- Breakpoints ---------- */
 
 @media (min-width: 640px) {
   .pol-hero {
-    padding: 3.5rem 0 3rem;
-  }
-
-  .pol-hero h1 {
-    font-size: 2.6rem;
+    padding: 64px 0 44px;
   }
 
   .pol-section {
-    padding: 2rem;
+    padding: 28px 32px;
   }
 
   .pol-kinds {
@@ -363,8 +379,8 @@
 
 @media (min-width: 960px) {
   .pol-layout {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
   }
 
@@ -372,38 +388,40 @@
     display: block;
     position: sticky;
     top: 6rem;
-    padding: 1.25rem;
-    border-radius: 1.1rem;
-    background: var(--pol-tint);
+    padding: 20px;
+    border: 1px solid var(--pol-line);
+    border-radius: 2px;
+    background: var(--ed-canvas, #fafafa);
   }
 
   .pol-toc p {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-family: var(--ed-mono, ui-monospace, monospace);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--pol-muted);
+    color: var(--pol-faint);
   }
 
   .pol-toc ol {
     display: grid;
-    gap: 0.15rem;
-    margin-top: 0.75rem;
+    gap: 2px;
+    margin-top: 12px;
   }
 
   .pol-toc a {
     display: block;
-    padding: 0.45rem 0.65rem;
-    border-radius: 0.55rem;
-    font-size: 0.9rem;
-    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 2px;
+    font-size: 13.5px;
+    font-weight: 500;
     color: var(--pol-text);
     text-decoration: none;
-    transition: background-color 0.15s, color 0.15s;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .pol-toc a:hover {
-    background: var(--pol-soft);
+    background: var(--pol-tint);
     color: var(--pol-primary);
   }
 }

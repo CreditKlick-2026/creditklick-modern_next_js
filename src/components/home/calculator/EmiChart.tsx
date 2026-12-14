@@ -27,8 +27,8 @@ export const EmiChart: React.FC<EmiChartProps> = ({
     datasets: [
       {
         data: [totalInterest, loanAmount],
-        backgroundColor: ["#BCE0FF", "#68ABE4"],
-        borderColor: ["#68ABE4", "#BCE0FF"],
+        backgroundColor: ["#dbe8fd", "#155dfc"],
+        borderColor: ["#93b8ff", "#0f4ad1"],
         borderWidth: 1,
       },
     ],

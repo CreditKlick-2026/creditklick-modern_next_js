@@ -14,29 +14,25 @@ export const EmiTabs: React.FC<EmiTabsProps> = ({
   onSelectType,
 }) => {
   return (
-    <div className="w-full">
-      <div className="mt-2 px-4 md:flex">
-        {LOAN_TABS.map((tab) => {
-          const isActive = activeCalculator === tab.type;
-          return (
-            <button
-              key={tab.type}
-              className={`ck-emi-tab-btn ${
-                isActive ? "ck-emi-tab-active" : "bg-white"
-              }`}
-              onClick={() => onSelectType(tab.type)}
-              type="button"
-            >
-              <h3 className="sm:text-[14px] md:text-lg text-[10px] font-semibold">
-                {tab.title}
-              </h3>
-              <p className="md:text-sm text-[10px] md:block hidden">
-                {tab.subtitle}
-              </p>
-            </button>
-          );
-        })}
-      </div>
+    <div className="ck-emi-tabs">
+      {LOAN_TABS.map((tab) => {
+        const isActive = activeCalculator === tab.type;
+        return (
+          <button
+            key={tab.type}
+            className={`ck-emi-tab-btn ${isActive ? "ck-emi-tab-active" : ""}`}
+            onClick={() => onSelectType(tab.type)}
+            type="button"
+          >
+            <h3 className="text-sm md:text-base font-semibold">
+              {tab.title}
+            </h3>
+            <p className="text-xs md:block hidden">
+              {tab.subtitle}
+            </p>
+          </button>
+        );
+      })}
     </div>
   );
 };

@@ -1,20 +1,21 @@
-/* Register a Complaint page — plain CSS (project has no Tailwind build).
-   Brand: #155dfc (primary) and #dbe8fd (soft). */
+/* Register a Complaint page — editorial system (tokens in src/styles/editorial.css) */
 
 .rc {
-  --rc-primary: #155dfc;
-  --rc-primary-dark: #0f4ad1;
-  --rc-soft: #dbe8fd;
-  --rc-tint: #f3f7ff;
-  --rc-ink: #0f1f4b;
-  --rc-text: #334155;
-  --rc-muted: #64748b;
-  --rc-line: #e2e8f0;
+  --rc-primary: var(--ed-brand, #155dfc);
+  --rc-primary-dark: var(--ed-brand-hover, #0f4ad1);
+  --rc-soft: var(--ed-brand-soft, #dbe8fd);
+  --rc-tint: var(--ed-brand-tint, #f3f7ff);
+  --rc-ink: var(--ed-ink, #1c1b19);
+  --rc-text: var(--ed-ink-2, #3f3d38);
+  --rc-muted: var(--ed-muted, #5b5953);
+  --rc-line: var(--ed-line, #e5e5e5);
+  --rc-line-strong: var(--ed-line-strong, #d4d4d4);
   --rc-warn: #b45309;
-  background: #ffffff;
+  font-family: var(--ed-sans);
+  background: var(--ed-paper, #ffffff);
   color: var(--rc-ink);
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .rc *,
@@ -47,50 +48,46 @@
 /* ---------- Hero ---------- */
 
 .rc-hero {
-  background: var(--rc-soft);
-  padding: 2.5rem 0 2.25rem;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.07) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(180deg, #fafafa 0%, #ffffff 85%);
+  padding: 48px 0 36px;
   text-align: center;
 }
 
-.rc-hero-icon {
-  display: inline-flex;
-  width: 3.25rem;
-  height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1rem;
-  background: #ffffff;
-  color: var(--rc-primary);
-}
-
-.rc-hero-icon svg {
-  width: 1.6rem;
-  height: 1.6rem;
-}
-
 .rc-eyebrow {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--rc-primary);
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #262626;
+  background: var(--ed-pill, #efefef);
+  border-radius: 2px;
 }
 
 .rc-hero h1 {
-  margin-top: 0.4rem;
-  font-size: 2rem;
-  line-height: 1.15;
-  font-weight: 800;
+  margin-top: 18px;
+  font-family: var(--ed-display);
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
   color: var(--rc-ink);
+}
+
+.rc-hero h1 span {
+  color: var(--rc-primary);
 }
 
 .rc-hero-sub {
   max-width: 38rem;
-  margin: 0.75rem auto 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--rc-text);
+  margin: 14px auto 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--rc-muted);
 }
 
 /* ---------- Body ---------- */
@@ -107,15 +104,17 @@
 
 .rc-card {
   padding: 1.5rem;
-  border-radius: 1.1rem;
+  border-radius: 2px;
   border: 1px solid var(--rc-line);
   background: #ffffff;
-  box-shadow: 0 10px 30px -18px rgba(21, 93, 252, 0.35);
+  box-shadow: var(--ed-shadow-card);
 }
 
 .rc-card-title {
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-family: var(--ed-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--rc-ink);
 }
 
@@ -147,8 +146,8 @@
   display: block;
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1px solid var(--rc-line);
-  border-radius: 0.75rem;
+  border: 1px solid var(--rc-line-strong);
+  border-radius: 2px;
   background: #ffffff;
   color: var(--rc-ink);
   font: inherit;
@@ -200,15 +199,17 @@ select.rc-input {
   justify-content: center;
   gap: 0.5rem;
   margin-top: 1.25rem;
-  padding: 0.85rem 1.25rem;
-  border: 0;
-  border-radius: 0.75rem;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--rc-primary-dark);
+  border-radius: 2px;
   background: var(--rc-primary);
   color: #ffffff;
   font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 1px 3px rgba(21, 93, 252, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition: background-color 0.15s;
 }
 
@@ -285,7 +286,8 @@ select.rc-input {
 .rc-ticket {
   margin-top: 1.25rem;
   padding: 0.4rem 1rem;
-  border-radius: 0.9rem;
+  border: 1px solid var(--rc-soft);
+  border-radius: 2px;
   background: var(--rc-tint);
   text-align: left;
 }
@@ -327,11 +329,11 @@ select.rc-input {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
+  border-radius: 2px;
   border: 0;
   font: inherit;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s;
@@ -364,13 +366,16 @@ select.rc-input {
 
 .rc-panel {
   padding: 1.5rem;
-  border-radius: 1.1rem;
-  background: var(--rc-tint);
+  border: 1px solid var(--rc-line);
+  border-radius: 2px;
+  background: var(--ed-canvas, #fafafa);
 }
 
 .rc-panel h2 {
+  font-family: var(--ed-display);
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--rc-ink);
 }
 
@@ -392,11 +397,12 @@ select.rc-input {
   height: 2rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.6rem;
+  border-radius: 2px;
   background: var(--rc-primary);
   color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-family: var(--ed-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .rc-step h3 {
@@ -423,14 +429,16 @@ select.rc-input {
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 0.9rem;
-  border-radius: 0.8rem;
+  border: 1px solid var(--rc-line);
+  border-radius: 2px;
   background: #ffffff;
   text-decoration: none;
-  transition: box-shadow 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
 }
 
 .rc-contact:hover {
-  box-shadow: 0 0 0 2px var(--rc-soft);
+  border-color: var(--rc-soft);
+  background: var(--rc-tint);
 }
 
 .rc-contact-icon {
@@ -440,8 +448,9 @@ select.rc-input {
   height: 2.25rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.6rem;
-  background: var(--rc-soft);
+  border-radius: 2px;
+  background: var(--rc-tint);
+  border: 1px solid var(--rc-soft);
   color: var(--rc-primary);
 }
 
@@ -467,11 +476,7 @@ select.rc-input {
 
 @media (min-width: 640px) {
   .rc-hero {
-    padding: 3.25rem 0 3rem;
-  }
-
-  .rc-hero h1 {
-    font-size: 2.6rem;
+    padding: 64px 0 44px;
   }
 
   .rc-card {

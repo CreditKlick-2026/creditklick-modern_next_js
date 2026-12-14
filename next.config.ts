@@ -77,15 +77,29 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
+      ...(process.env.NODE_ENV === 'production'
+        ? [
+            {
+              source: '/_next/static/:path*',
+              headers: [
+                {
+                  key: 'Cache-Control',
+                  value: 'public, max-age=31536000, immutable',
+                },
+              ],
+            },
+          ]
+        : [
+            {
+              source: '/_next/static/:path*',
+              headers: [
+                {
+                  key: 'Cache-Control',
+                  value: 'no-store',
+                },
+              ],
+            },
+          ]),
       {
         source: '/animations/:path*',
         headers: [
@@ -110,6 +124,12 @@ const nextConfig: NextConfig = {
         source: '/creditklick',
         destination: '/',
         permanent: true,
+      },
+      {
+        // the /login page was removed: login is a popup now (the header opens it for ?login=1)
+        source: '/login',
+        destination: '/?login=1',
+        permanent: false,
       },
     ];
   },

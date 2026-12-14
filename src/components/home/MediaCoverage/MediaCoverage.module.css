@@ -35,7 +35,7 @@
   background: radial-gradient(
     ellipse at top,
     rgba(56, 189, 248, 0.15) 0%,
-    rgba(37, 99, 235, 0.08) 40%,
+    rgba(21, 93, 252, 0.08) 40%,
     transparent 75%
   );
   pointer-events: none;
@@ -72,7 +72,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.06);
+  box-shadow: 0 1px 3px rgba(21, 93, 252, 0.06);
 }
 
 .badgeDot {
@@ -114,7 +114,7 @@
 }
 
 .titleGradient {
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0284c7 100%);
+  background: linear-gradient(135deg, #0b3ea8 0%, #155dfc 50%, #0284c7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -160,7 +160,7 @@
 }
 
 .statIcon {
-  color: #2563eb;
+  color: #155dfc;
   width: 1rem;
   height: 1rem;
 }
@@ -188,8 +188,8 @@
 }
 
 .featuredCard:hover {
-  border-color: #93c5fd;
-  box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(0, 0, 0, 0.04);
+  border-color: #93b8ff;
+  box-shadow: 0 20px 40px -12px rgba(21, 93, 252, 0.16), 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 /* Browser Mockup Window */
@@ -330,7 +330,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #2563eb;
+  color: #155dfc;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   padding: 0.25rem 0.65rem;
@@ -381,21 +381,21 @@
   gap: 0.5rem;
   padding: 0.65rem 1.25rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #155dfc 0%, #0f4ad1 100%);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 4px 12px rgba(21, 93, 252, 0.25);
   border: none;
   cursor: pointer;
 }
 
 .btnPrimary:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: linear-gradient(135deg, #0f4ad1 0%, #0b3ea8 100%);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 6px 16px rgba(21, 93, 252, 0.35);
   color: #ffffff;
 }
 
@@ -449,8 +449,8 @@
 
 .mediaCard:hover {
   transform: translateY(-4px);
-  border-color: #93c5fd;
-  box-shadow: 0 16px 32px -8px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+  border-color: #93b8ff;
+  box-shadow: 0 16px 32px -8px rgba(21, 93, 252, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
 /* Card Browser Frame */
@@ -570,14 +570,14 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #2563eb;
+  color: #155dfc;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .cardLink:hover {
-  color: #1d4ed8;
+  color: #0f4ad1;
   transform: translateX(2px);
 }
 
@@ -620,7 +620,7 @@
   border-radius: 9999px;
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  color: #1e3a8a;
+  color: #0b3ea8;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -628,8 +628,8 @@
 }
 
 .syndicationPill:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  border-color: #155dfc;
+  color: #155dfc;
   background: #eff6ff;
   transform: translateY(-1px);
 }
@@ -755,18 +755,18 @@
   justify-content: center;
   padding: 0.7rem 1.35rem;
   border-radius: 9999px;
-  background: #2563eb;
-  border: 1px solid #3b82f6;
+  background: #155dfc;
+  border: 1px solid #3b7bff;
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 4px 12px rgba(21, 93, 252, 0.4);
 }
 
 .pressBtnPrimary:hover {
-  background: #1d4ed8;
+  background: #0f4ad1;
   color: #ffffff;
 }
 

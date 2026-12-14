@@ -141,7 +141,7 @@ export default function BlogList() {
                     ) : paginatedPosts.length === 0 ? (
                         <div className="text-center py-20 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-slate-100 dark:border-slate-800">
                             <p className="text-slate-600 dark:text-slate-400 text-lg font-medium">No posts found.</p>
-                            <button onClick={() => setActiveCategory('All')} className="mt-4 px-4 py-2 bg-[#155dfc] text-white rounded-md text-sm font-semibold hover:bg-[#1d4ed8]">Show All Posts</button>
+                            <button onClick={() => setActiveCategory('All')} className="mt-4 px-4 py-2 bg-[#155dfc] text-white rounded-md text-sm font-semibold hover:bg-[#0f4ad1]">Show All Posts</button>
                         </div>
                     ) : (
                         <div className={styles.postsGrid}>

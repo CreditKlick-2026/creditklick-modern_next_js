@@ -1,0 +1,185 @@
+/* Decorative effects for marketing pages: hero dot matrix, dotted section gap, dot-arrow button. */
+
+/* ── Dot matrix hero background ─────────────────────────────────────────── */
+
+.matrix {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.matrixGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(75% 55% at 50% 25%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(75% 55% at 50% 25%, #000 35%, transparent 100%);
+}
+
+.matrixCanvasWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.matrixCanvas { display: block; pointer-events: none; }
+
+/* Centre vignette keeps the headline legible; bottom fades into the page */
+.matrixVignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 48% 38% at 50% 40%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.12) 60%, transparent 100%),
+    linear-gradient(to bottom, transparent 45%, #fafafa 100%);
+}
+
+/* ── Dotted section gap ─────────────────────────────────────────────────── */
+
+.gap {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  overflow: hidden;
+  background-color: #fafafa;
+  background-image: radial-gradient(rgba(16, 24, 40, 0.09) 0.9px, transparent 1.4px);
+  background-size: 10px 10px;
+  border-top: 1px solid rgba(16, 24, 40, 0.07);
+  border-bottom: 1px solid rgba(16, 24, 40, 0.07);
+}
+
+.gap::before,
+.gap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 10px 10px;
+}
+
+/* Periodic sweep */
+.gap::before {
+  background-image: radial-gradient(rgba(59, 123, 255, 0.9) 1px, transparent 1.5px);
+  animation: gapSweep 7s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 42% 58%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 42% 58%, transparent);
+  -webkit-mask-size: 42% 100%;
+  mask-size: 42% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Cursor spotlight */
+.gap::after {
+  background-image: radial-gradient(rgba(59, 123, 255, 0.95) 1.1px, transparent 1.6px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask-image: radial-gradient(110px circle at var(--mx, -200px) var(--my, -200px), #000 0%, transparent 62%);
+  mask-image: radial-gradient(110px circle at var(--mx, -200px) var(--my, -200px), #000 0%, transparent 62%);
+}
+
+.gap:hover::after { opacity: 1; }
+
+@keyframes gapSweep {
+  0%, 100% { opacity: 0; -webkit-mask-position: -45% 0; mask-position: -45% 0; }
+  6% { opacity: 1; }
+  30% { opacity: 1; -webkit-mask-position: 145% 0; mask-position: 145% 0; }
+  34% { opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .gap { height: 40px !important; }
+}
+
+/* ── Dot-arrow button ───────────────────────────────────────────────────── */
+
+@keyframes dotWave {
+  0%, 70%, 100% { opacity: 0.25; transform: scale(0.85); }
+  35% { opacity: 1; transform: scale(1); }
+}
+
+.dotBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #13213f 0%, #0a1834 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dotBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(10, 24, 52, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.dotBtn:active { transform: scale(0.98); }
+
+.dotBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ed-brand);
+}
+
+.dotBtnText {
+  position: relative;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  padding: 0 18px 0 48px;
+  font-family: var(--ed-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.dotBtnPill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 36px;
+  padding: 0 10px 0 12px;
+  overflow: hidden;
+  border-radius: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #3b7bff 0%, var(--ed-brand-hover) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 4px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: width 220ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.dotBtn:hover .dotBtnPill { width: calc(100% - 8px); }
+
+.dotBtnSvg { flex-shrink: 0; overflow: visible; }
+
+.dotBtnDot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotWave 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gap::before, .gap::after { display: none; }
+  .dotBtnDot { animation: none; opacity: 1; }
+  .dotBtn, .dotBtnPill { transition: none; }
+}

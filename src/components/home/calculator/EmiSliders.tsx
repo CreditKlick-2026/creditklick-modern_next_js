@@ -36,7 +36,8 @@ export const EmiSliders: React.FC<EmiSlidersProps> = ({
           step={10000}
           value={loanAmount}
           onChange={(e) => onAmountChange(Number(e.target.value))}
-          className="w-11/12 flex mx-auto"
+          className="w-full cursor-pointer accent-[#155dfc]"
+          style={{ accentColor: "#155dfc" }}
           aria-label="Loan Amount"
         />
       </div>
@@ -53,7 +54,8 @@ export const EmiSliders: React.FC<EmiSlidersProps> = ({
           step={0.1}
           value={interestRate}
           onChange={(e) => onRateChange(Number(e.target.value))}
-          className="w-11/12 flex mx-auto"
+          className="w-full cursor-pointer accent-[#155dfc]"
+          style={{ accentColor: "#155dfc" }}
           aria-label="Interest Rate"
         />
       </div>
@@ -70,7 +72,8 @@ export const EmiSliders: React.FC<EmiSlidersProps> = ({
           step={1}
           value={tenure}
           onChange={(e) => onTenureChange(Number(e.target.value))}
-          className="w-11/12 flex mx-auto"
+          className="w-full cursor-pointer accent-[#155dfc]"
+          style={{ accentColor: "#155dfc" }}
           aria-label="Tenure Months"
         />
       </div>

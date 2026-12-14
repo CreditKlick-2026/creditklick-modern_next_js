@@ -99,7 +99,7 @@
 }
 
 .demoBtn:hover {
-    background: linear-gradient(135deg, #1d4ed8 0%, #155dfc 100%);
+    background: linear-gradient(135deg, #0f4ad1 0%, #155dfc 100%);
     transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(21, 93, 252, 0.35);
     color: #ffffff;
@@ -127,24 +127,24 @@
 }
 
 .searchPill:hover {
-    border-color: #93c5fd;
+    border-color: #93b8ff;
     background-color: #e0f2fe;
 }
 
 :global(.dark) .searchPill {
     background-color: rgba(30, 58, 138, 0.2);
-    border-color: rgba(59, 130, 246, 0.25);
+    border-color: rgba(59, 123, 255, 0.25);
 }
 
 :global(.dark) .searchPill:hover {
-    border-color: #3b82f6;
+    border-color: #3b7bff;
     background-color: rgba(30, 58, 138, 0.3);
 }
 
 .searchIcon {
     width: 1.15rem;
     height: 1.15rem;
-    color: #2563eb;
+    color: #155dfc;
     flex-shrink: 0;
 }
 
@@ -153,12 +153,12 @@
     border: none;
     outline: none;
     font-size: 1rem;
-    color: #1e3a8a;
+    color: #0b3ea8;
     text-align: left;
 }
 
 :global(.dark) .searchInput {
-    color: #93c5fd;
+    color: #93b8ff;
 }
 
 .kbdBadge {
@@ -166,7 +166,7 @@
     margin-left: auto;
     font-size: 0.8rem;
     font-weight: 600;
-    color: #2563eb;
+    color: #155dfc;
     background: transparent;
     user-select: none;
     letter-spacing: 0.02em;
@@ -179,7 +179,7 @@
 }
 
 :global(.dark) .kbdBadge {
-    color: #93c5fd;
+    color: #93b8ff;
 }
 
 /* ── Featured Card Spotlight (Screenshot 2) ── */
@@ -287,7 +287,7 @@
 }
 
 :global(.dark) .featuredCard:hover .featuredTitle {
-    color: #60a5fa;
+    color: #3b7bff;
 }
 
 .metaRowAuthor {
@@ -463,7 +463,7 @@
 }
 
 :global(.dark) .postCard:hover .postTitle {
-    color: #60a5fa;
+    color: #3b7bff;
 }
 
 /* Highlighted Title Variation */
@@ -472,11 +472,11 @@
 }
 
 :global(.dark) .postTitleGreen {
-    color: #60a5fa;
+    color: #3b7bff;
 }
 
 .postCategory {
-    color: #2563eb;
+    color: #155dfc;
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -495,7 +495,7 @@
 }
 
 :global(.dark) .postCategory {
-    color: #60a5fa;
+    color: #3b7bff;
 }
 
 .postMeta {
@@ -776,7 +776,7 @@
 }
 
 .bottomCtaBanner {
-    background: linear-gradient(135deg, #1e40af 0%, #155dfc 55%, #0284c7 100%);
+    background: linear-gradient(135deg, #0b3ea8 0%, #155dfc 55%, #0284c7 100%);
     border-radius: 1rem;
     padding: 2rem 1.25rem;
     color: #ffffff;
@@ -850,7 +850,7 @@
     background-color: #f8fafc;
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-    color: #1d4ed8;
+    color: #0f4ad1;
 }
 
 

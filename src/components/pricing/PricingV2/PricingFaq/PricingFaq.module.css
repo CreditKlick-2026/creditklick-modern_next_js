@@ -1,12 +1,16 @@
 /* ── FAQ ─────────────────────────────────────────────────────────────────── */
 
+/* no full-width rule: the contained Compare panel above already separates the sections */
+.faqSection { border-top: 0; }
+
 .faqList {
+    width: calc(100% - 32px);
     max-width: 860px;
     margin: 0 auto;
-    padding: 0 16px 80px;
+    padding-bottom: 104px;
 }
 
-.faqItem { border-bottom: 1px solid var(--pv-line); }
+.faqItem { border: 1px solid var(--pv-line); border-top: 0; background: #fff; }
 
 .faqItem:first-child { border-top: 1px solid var(--pv-line); }
 
@@ -15,22 +19,25 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 22px 4px;
-    font-size: 16.5px;
-    font-weight: 500;
+    padding: 20px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--pv-ink);
     cursor: pointer;
     list-style: none;
 }
 
 .faqQ::-webkit-details-marker { display: none; }
 
-.faqQ:hover { color: var(--pv-green-ink); }
+.faqQ:hover,
+.faqItem[open] .faqQ { color: var(--pv-green); }
 
-.faqQ:focus-visible { outline: 2px solid var(--pv-green); outline-offset: 2px; }
+.faqQ:focus-visible { outline: 2px solid var(--pv-green); outline-offset: -2px; }
 
 .faqIcon {
     flex: none;
-    color: var(--pv-green-ink);
+    color: var(--pv-green);
     transition: transform 0.2s ease;
 }
 
@@ -38,54 +45,12 @@
 
 .faqA {
     margin: 0;
-    padding: 0 4px 22px;
-    max-width: 720px;
-    font-size: 15px;
-    line-height: 1.65;
+    padding: 0 22px 20px;
+    max-width: 740px;
+    font-size: 14.5px;
+    line-height: 1.7;
     color: var(--pv-muted);
 }
-
-/* ── Closing CTA ─────────────────────────────────────────────────────────── */
-
-.cta {
-    position: relative;
-    overflow: hidden;
-    padding: 72px 16px;
-    text-align: center;
-    color: var(--pv-ink);
-    background: transparent;
-    border-top: 1px solid var(--pv-line);
-}
-
-@media (min-width: 768px) {
-    .cta { padding: 92px 24px; }
-}
-
-.ctaTitle {
-    text-wrap: balance;
-    margin: 16px auto 14px;
-    max-width: 680px;
-    font-size: clamp(28px, 4.2vw, 44px);
-    line-height: 1.15;
-    color: var(--pv-ink);
-}
-
-.ctaSub {
-    margin: 0 auto 30px;
-    max-width: 520px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--pv-muted);
-}
-
-.ctaActions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-}
-
-.ctaActions > a { width: auto; min-width: 180px; }
 
 @media (prefers-reduced-motion: reduce) {
     .faqIcon { transition: none; }

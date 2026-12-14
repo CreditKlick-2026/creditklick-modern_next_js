@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export interface GlobalButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   href?: string;
-  color?: "navy" | "blue"; // 'navy' is #1c398e, 'blue' is #155dfc
+  color?: "navy" | "blue"; // 'navy' is #0b3ea8, 'blue' is #155dfc
   variant?: "solid" | "outline" | "ghost" | "shine";
   size?: "sm" | "md" | "lg" | "xl";
   icon?: React.ReactNode;

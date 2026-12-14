@@ -1,6 +1,6 @@
 "use client"
 
-import { Cookie, ShieldCheck, Gauge, SlidersHorizontal, BarChart3, Settings2, Mail } from 'lucide-react'
+import { ShieldCheck, Gauge, SlidersHorizontal, BarChart3, Settings2, Mail } from 'lucide-react'
 import './cookies-policy.css'
 
 const sections = [
@@ -43,9 +43,8 @@ export default function CookiesPolicyClient() {
         <div className="cp-pol">
             <section className="pol-hero">
                 <div className="pol-wrap">
-                    <span className="pol-hero-icon"><Cookie aria-hidden="true" /></span>
-                    <p className="pol-eyebrow">Legal</p>
-                    <h1>Cookies Policy</h1>
+                    <span className="pol-eyebrow">Legal</span>
+                    <h1>Cookies <span>Policy.</span></h1>
                     <p className="pol-hero-sub">
                         Understand how CreditKlick uses cookies to enhance your experience, analyze site traffic,
                         and provide personalized services.

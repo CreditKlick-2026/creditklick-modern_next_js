@@ -1,6 +1,6 @@
 /* ==========================================================================
    CREDIT REFINE PRODUCT PAGE (CLEAN, MODERN, SIMPLE + GRAPH & ANIMATED ICONS)
-   Brand Colors: Royal Blue #1f52db, Sky Tint #dbe8fd
+   Brand Colors: Royal Blue #155dfc, Sky Tint #dbe8fd
    ========================================================================== */
 
 .refineRoot {
@@ -59,7 +59,7 @@
   border-radius: 9999px;
   background: #ffffff;
   border: 1px solid #dbe8fd;
-  color: #1f52db;
+  color: #155dfc;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -72,7 +72,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #1f52db;
+  color: #155dfc;
   animation: spinSlow 8s linear infinite;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .heroGradientText {
-  background: linear-gradient(135deg, #1f52db 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #155dfc 0%, #3b7bff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -121,7 +121,7 @@
   gap: 0.5rem;
   padding: 0.75rem 1.6rem;
   border-radius: 8px;
-  background: linear-gradient(135deg, #1f52db 0%, #1640b3 100%);
+  background: linear-gradient(135deg, #155dfc 0%, #0f4ad1 100%);
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -142,7 +142,7 @@
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   background: #ffffff;
-  color: #1f52db;
+  color: #155dfc;
   border: 1px solid #dbe8fd;
   font-size: 0.95rem;
   font-weight: 600;
@@ -152,7 +152,7 @@
 
 .btnSecondary:hover {
   background: #dbe8fd;
-  border-color: #1f52db;
+  border-color: #155dfc;
 }
 
 /* Trust Strip */
@@ -177,7 +177,7 @@
 }
 
 .trustIcon {
-  color: #1f52db;
+  color: #155dfc;
 }
 
 /* ── 2. Real Interactive Score Trajectory Graph ──── */
@@ -187,11 +187,11 @@
 }
 
 .chartComponentWrap {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 1px solid #e2e8f0;
-  border-radius: 0;
+  background: #ffffff;
+  border: 1px solid var(--ed-line, #e5e5e5);
+  border-radius: 2px;
   padding: 1.5rem 1.25rem;
-  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.06), 0 4px 12px -4px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 24px 48px -36px rgba(16, 37, 81, 0.35);
 }
 
 @media (min-width: 768px) {
@@ -222,7 +222,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #1f52db;
+  color: #155dfc;
   text-transform: uppercase;
   margin-bottom: 0.4rem;
 }
@@ -267,7 +267,7 @@
   font-size: 2.35rem;
   font-weight: 800;
   line-height: 1.1;
-  color: #1f52db;
+  color: #155dfc;
   display: flex;
   align-items: baseline;
   gap: 0.2rem;
@@ -341,11 +341,11 @@
 }
 
 .timelineBtnActive .timelineDay {
-  color: #1f52db;
+  color: #155dfc;
 }
 
 .timelineBtnActive .timelineScore {
-  color: #1f52db;
+  color: #155dfc;
 }
 
 /* Chart Canvas Box */
@@ -397,7 +397,7 @@
   border-radius: 0;
   background: #dbe8fd;
   border: 1px solid #dbe8fd;
-  color: #1f52db;
+  color: #155dfc;
   margin-bottom: 0.35rem;
 }
 
@@ -503,7 +503,7 @@
 /* Shield / Settled Icon */
 .animBoxShield {
   background: #dbe8fd;
-  color: #1f52db;
+  color: #155dfc;
   border: 1px solid #dbe8fd;
 }
 
@@ -685,7 +685,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1f52db;
+  color: #155dfc;
   margin-bottom: 0.5rem;
 }
 
@@ -828,7 +828,7 @@
   display: inline-block;
   font-size: 0.85rem;
   font-weight: 800;
-  color: #1f52db;
+  color: #155dfc;
   background: #dbe8fd;
   border: 1px solid #dbe8fd;
   padding: 0.25rem 0.6rem;
@@ -856,7 +856,7 @@
 
 .planCard {
   background: #ffffff;
-  border: 2px solid #1f52db;
+  border: 2px solid #155dfc;
   border-radius: 16px;
   padding: 2rem 1.5rem;
   box-shadow: 0 16px 36px -12px rgba(31, 82, 219, 0.16);
@@ -879,7 +879,7 @@
   gap: 0.4rem;
   padding: 0.3rem 1rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #1f52db 0%, #1640b3 100%);
+  background: linear-gradient(135deg, #155dfc 0%, #0f4ad1 100%);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -977,7 +977,7 @@
   gap: 0.5rem;
   height: 46px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #1f52db 0%, #1640b3 100%);
+  background: linear-gradient(135deg, #155dfc 0%, #0f4ad1 100%);
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -1000,7 +1000,7 @@
   border-radius: 8px;
   background: #ffffff;
   border: 1px solid #dbe8fd;
-  color: #1f52db;
+  color: #155dfc;
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -1009,7 +1009,7 @@
 
 .planBtnOutline:hover {
   background: #dbe8fd;
-  border-color: #1f52db;
+  border-color: #155dfc;
 }
 
 /* ── 6. Testimonials ────────────────────────────── */
@@ -1075,7 +1075,7 @@
 .testimonialOutcome {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1f52db;
+  color: #155dfc;
   padding-top: 0.75rem;
   border-top: 1px solid #f1f5f9;
 }
@@ -1131,7 +1131,7 @@
 }
 
 .ctaBox {
-  background: linear-gradient(135deg, #0d2875 0%, #1f52db 100%);
+  background: linear-gradient(135deg, #0d2875 0%, #155dfc 100%);
   border-radius: 18px;
   padding: 2.5rem 1.5rem;
   text-align: center;
@@ -1177,7 +1177,7 @@
   padding: 0.8rem 1.8rem;
   border-radius: 8px;
   background: #ffffff;
-  color: #1f52db;
+  color: #155dfc;
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;

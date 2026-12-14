@@ -1,41 +1,60 @@
-/* Pricing page — CreditKlick Royal Blue & Deep Navy Design System
-   Matches CreditKlick Home Page & Branding */
+/* Pricing page — CreditKlick editorial system (tokens in src/styles/editorial.css):
+   brand blue, hairline borders, 2px corners, Geist sans, mono labels.
+   The --pv-* names are kept so every PricingV2 component picks up the editorial values. */
 
 .root {
-    --pv-ink: #0f172a;
-    --pv-muted: #64748b;
-    --pv-faint: #94a3b8;
-    --pv-line: #e2e8f0;
-    --pv-beige: #dbe8fd;
-    --pv-beige-line: #bfdbfe;
-    --pv-green: #2563eb;
-    --pv-green-hover: #1d4ed8;
-    --pv-green-ink: #1e40af;
-    --pv-green-soft: #dbe8fd;
-    --pv-hero: #0a192f;
-    --pv-hero-2: #0f2e5a;
-    --pv-dark: #0f172a;
-    --pv-serif: var(--font-outfit), var(--font-inter), sans-serif;
-    --pv-mono: var(--font-inter), ui-sans-serif, sans-serif;
-    --pv-nav-h: 70px;
+    --pv-ink: var(--ed-ink);
+    --pv-ink-2: var(--ed-ink-2);
+    --pv-muted: var(--ed-muted);
+    --pv-faint: var(--ed-faint);
+    --pv-line: var(--ed-line);
+    --pv-line-strong: var(--ed-line-strong);
+    /* category bands + popular column */
+    --pv-beige: var(--ed-canvas);
+    --pv-beige-line: var(--ed-line);
+    /* historic names: "green" is the brand colour */
+    --pv-green: var(--ed-brand);
+    --pv-green-hover: var(--ed-brand-hover);
+    --pv-green-ink: var(--ed-brand-deep);
+    --pv-green-soft: var(--ed-brand-tint);
+    --pv-brand-line: var(--ed-brand-soft);
+    --pv-hero: var(--ed-dark);
+    --pv-hero-2: var(--ed-dark-2);
+    --pv-dark: var(--ed-dark);
+    --pv-serif: var(--ed-display);
+    --pv-sans: var(--ed-sans);
+    --pv-mono: var(--ed-mono);
+    /* content width: same as the editorial 1200px container minus its side padding */
+    --pv-max: calc(var(--ed-max, 1200px) - 64px);
+    --pv-nav-h: var(--ed-header-h, 64px);
+    font-family: var(--ed-sans);
     color: var(--pv-ink);
     background: #fff;
 }
 
-@media (min-width: 1024px) {
-    .root { --pv-nav-h: 88px; }
-}
-
 /* ── Shared primitives ───────────────────────────────────────────────────── */
 
+/* Contained column: never full-bleed */
+.wrap {
+    width: calc(100% - 32px);
+    max-width: var(--pv-max);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (min-width: 768px) {
+    .wrap { width: calc(100% - 64px); }
+}
+
+/* Kicker (hero) */
 .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--pv-mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-family: var(--pv-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--pv-green);
 }
@@ -49,89 +68,113 @@
     opacity: 0.7;
 }
 
-.serif {
-    font-family: var(--pv-serif);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+/* Grey pill eyebrow (section headers), same as the editorial SectionHeader */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    font-family: var(--pv-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #262626;
+    background: var(--ed-pill, #efefef);
+    border-radius: 2px;
 }
 
+.serif {
+    font-family: var(--pv-serif);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+}
+
+.accent { color: var(--pv-green); }
+
 .btn {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     height: 44px;
-    padding: 0 18px;
-    border-radius: 8px;
-    font-family: var(--pv-mono);
-    font-size: 13.5px;
+    padding: 0 20px;
+    border-radius: 2px;
+    font-family: var(--pv-sans);
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.01em;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     width: 100%;
     text-decoration: none;
+    white-space: nowrap;
 }
 
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(0.98); }
 .btn:focus-visible { outline: 2px solid var(--pv-green); outline-offset: 2px; }
 
 .btnSolid {
     background: var(--pv-green);
     color: #fff;
     border: 1px solid var(--pv-green-hover);
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 1px 3px rgba(21, 93, 252, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .btnSolid:hover {
     background: var(--pv-green-hover);
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    border-color: var(--ed-brand-deep);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(21, 93, 252, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btnOutline {
     background: #fff;
-    color: var(--pv-green-ink);
-    border: 1px solid #bfdbfe;
+    color: var(--pv-green);
+    border: 1px solid var(--pv-green);
 }
 
-.btnOutline:hover {
-    background: var(--pv-green-soft);
-    border-color: var(--pv-green);
-}
+.btnOutline:hover { background: var(--pv-green-soft); color: var(--pv-green); }
 
-.btn[disabled] { opacity: 0.6; cursor: default; }
+.btn[disabled] { opacity: 0.6; cursor: default; transform: none; }
 
 .badge {
     display: inline-flex;
     align-items: center;
-    padding: 3px 9px;
-    border-radius: 999px;
+    padding: 3px 8px;
+    border-radius: 2px;
     font-family: var(--pv-mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--pv-green-ink);
-    background: var(--pv-green-soft);
-    border: 1px solid #bfdbfe;
+    color: #fff;
+    background: var(--pv-green);
+    border: 1px solid var(--pv-green-hover);
 }
 
 /* ── Section heading ─────────────────────────────────────────────────────── */
 
 .sectionHead {
+    max-width: 760px;
+    margin: 0 auto;
     padding: 72px 16px 40px;
     text-align: center;
 }
 
 @media (min-width: 768px) {
-    .sectionHead { padding: 104px 24px 48px; }
+    .sectionHead { padding: 104px 24px 56px; }
 }
 
 .sectionTitle {
     text-wrap: balance;
-    margin: 16px 0 12px;
-    font-size: clamp(28px, 4vw, 44px);
-    line-height: 1.15;
-    color: #0f172a;
+    margin: 18px 0 14px;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.12;
+    color: var(--pv-ink);
 }
 
 /* Each category is its own section, so its band sticks only while that section is on screen and is then
@@ -139,23 +182,35 @@
 
 .mGroup { position: relative; }
 
-/* ── Pro Highlight Button ────────────────────────────────────────────────── */
+/* ── Popular plan button ─────────────────────────────────────────────────── */
 
 .btnProHighlight {
-    background: #2563eb;
-    color: #ffffff;
-    border: 1px solid #1d4ed8;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-    font-family: var(--pv-mono);
-    font-size: 13.5px;
-    font-weight: 600;
+    background: var(--pv-green);
+    color: #fff;
+    border: 1px solid var(--pv-green-hover);
+    box-shadow: 0 4px 14px rgba(21, 93, 252, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
+/* Light sweep on the primary buttons, as on the homepage */
+.btnSolid::after,
+.btnProHighlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.4), transparent 68%);
+    transform: translateX(-130%);
+    transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btnSolid:hover::after,
+.btnProHighlight:hover::after { transform: translateX(130%); }
+
 .btnProHighlight:hover {
-    background: #1d4ed8;
-    border-color: #1e40af;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    background: var(--pv-green-hover);
+    border-color: var(--ed-brand-deep);
+    color: #fff;
 }
 
 .eyebrowWrapper {
@@ -166,4 +221,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .btn { transition: none; }
+    .btn:hover { transform: none; }
+    .btnSolid::after, .btnProHighlight::after { display: none; }
 }

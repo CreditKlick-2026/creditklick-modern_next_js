@@ -1,6 +1,14 @@
-/* ── Comparison (mobile: one plan at a time, no horizontal scroll) ───────── */
+/* ── Comparison (mobile: one plan at a time, contained, no horizontal scroll) ── */
 
-.mobile { display: block; }
+.mobile {
+    /* same column as the plan cards on phones: 16px gutters */
+    display: block;
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    border: 1px solid var(--pv-line);
+    border-bottom: 0;
+    background: #fff;
+}
 
 @media (min-width: 900px) {
     .mobile { display: none; }
@@ -12,16 +20,21 @@
     z-index: 3;
     display: grid;
     gap: 10px;
-    padding: 14px 16px;
+    padding: 14px;
     background: #fff;
     border-bottom: 1px solid var(--pv-line);
+    box-shadow: 0 8px 16px -14px rgba(15, 23, 42, 0.25);
 }
 
 .planTabs {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
-    border: 1px solid var(--pv-line);
+    gap: 1px;
+    border: 1px solid var(--pv-line-strong);
+    background: var(--pv-line-strong);
+    border-radius: 2px;
+    overflow: hidden;
 }
 
 .planTab {
@@ -32,7 +45,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--pv-muted);
+    color: var(--pv-ink-2);
     background: #fff;
     border: 0;
     cursor: pointer;
@@ -41,12 +54,7 @@
     white-space: nowrap;
 }
 
-.planTab + .planTab { border-left: 1px solid var(--pv-line); }
-
-.planTab[aria-selected="true"] {
-    color: var(--pv-green-ink);
-    background: var(--pv-green-soft);
-}
+.planTab[aria-selected="true"] { color: #fff; background: var(--pv-green); }
 
 .mobileSummary {
     display: flex;
@@ -57,15 +65,15 @@
 
 .mobileSummary > div { font-size: 24px; }
 
-.mobileSummary > button { width: auto; height: 38px; }
+.mobileSummary > button { width: auto; height: 40px; }
 
 .mobileBand {
     position: sticky;
     top: calc(var(--pv-nav-h) + var(--pv-mhead-h, 150px));
     z-index: 2;
-    padding: 12px 16px;
+    padding: 12px 14px;
     background: var(--pv-beige);
-    border-bottom: 1px solid var(--pv-beige-line);
+    border-bottom: 1px solid var(--pv-line);
 }
 
 .mobileRow {
@@ -73,8 +81,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 13px 16px;
+    padding: 13px 14px;
     font-size: 14px;
+    color: var(--pv-ink-2);
     border-bottom: 1px solid var(--pv-line);
 }
 

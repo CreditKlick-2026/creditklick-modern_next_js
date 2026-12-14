@@ -1,23 +1,29 @@
-/* CreditKlick editorial design tokens.
-   Layout language: mono eyebrow, serif headline, sharp 1px bordered grids, warm paper bands and
-   deep-navy feature bands. Brand colours stay the CreditKlick blues from brand.css. */
+/* CreditKlick marketing design tokens.
+   Layout language follows the Wapine landing system: bold grotesk headlines with one brand-coloured
+   phrase, grey pill eyebrows, 2px corners, hairline borders, dotted section gaps and a dot-matrix hero.
+   Brand colours stay the CreditKlick blues from brand.css. */
 
 :root {
-  --ed-ink: #0f172a;
-  --ed-ink-2: #334155;
-  --ed-muted: #5b6577;
-  --ed-faint: #94a3b8;
-  --ed-line: #e5e7eb;
-  --ed-line-strong: #d4d4d8;
+  --ed-ink: #1c1b19;
+  --ed-ink-2: #3f3d38;
+  --ed-muted: #5b5953;
+  --ed-faint: #87847d;
+  --ed-line: #e5e5e5;
+  --ed-line-strong: #d4d4d4;
 
   --ed-paper: #ffffff;
-  --ed-beige: #f6f5ef;
-  --ed-beige-line: #e7e4d8;
+  --ed-canvas: #fafafa;
+  /* "beige" bands are the soft neutral grey of the Wapine page */
+  --ed-beige: #fafafa;
+  --ed-beige-line: #ececec;
+  --ed-pill: #efefef;
 
   --ed-brand: var(--ck-primary, #155dfc);
   --ed-brand-hover: var(--ck-primary-dark, #0f4ad1);
+  --ed-brand-deep: #0b3ea8;
   --ed-brand-soft: var(--ck-soft, #dbe8fd);
   --ed-brand-tint: #f3f7ff;
+  --ed-brand-dot: #3b7bff;
 
   --ed-dark: #0a1834;
   --ed-dark-2: #102551;
@@ -30,9 +36,13 @@
   --ed-warn: #b45309;
   --ed-danger: #b91c1c;
 
+  --ed-sans: var(--font-geist), var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ed-display: var(--ed-sans);
   --ed-serif: var(--font-serif-display), Georgia, "Times New Roman", serif;
   --ed-mono: var(--font-mono), "JetBrains Mono", ui-monospace, "SF Mono", monospace;
-  --ed-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ed-shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.06);
+  --ed-shadow-card: 0 1px 2px rgba(23, 23, 23, 0.05), 0 8px 24px -12px rgba(23, 23, 23, 0.12);
 
   --ed-header-h: 64px;
   --ed-max: 1200px;

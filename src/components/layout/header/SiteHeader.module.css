@@ -5,10 +5,11 @@
   inset: 0 0 auto 0;
   z-index: 1000;
   height: var(--ed-header-h, 64px);
-  background: rgba(250, 250, 250, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
   backdrop-filter: saturate(160%) blur(18px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
@@ -18,7 +19,8 @@
 }
 
 .inner {
-  max-width: 1280px;
+  /* full width like the original header: logo on the far left, menu on the far right */
+  max-width: 100%;
   height: 100%;
   margin: 0 auto;
   padding: 0 16px;
@@ -38,11 +40,12 @@
 
 /* ── Desktop nav ────────────────────────────────────────────────────────── */
 
+/* Logo on the left; nav + actions pushed together to the right */
 .nav {
   display: none;
   align-items: center;
   gap: 2px;
-  margin: 0 auto;
+  margin-left: auto;
 }
 
 @media (min-width: 1024px) {
@@ -60,13 +63,22 @@
   border: 0;
   background: transparent;
   font-family: var(--ed-sans);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ed-ink-2);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #262626;
   text-decoration: none;
   cursor: pointer;
   border-radius: 2px;
   transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navLink { white-space: nowrap; }
+
+/* 1024–1279px: tighter links so all eight fit on one line */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .inner { gap: 12px; }
+  .navLink { padding: 0 8px; font-size: 13.5px; }
 }
 
 .navLink:hover { color: var(--ed-ink); background: rgba(15, 23, 42, 0.04); }
@@ -144,20 +156,44 @@
 .right { display: none; align-items: center; gap: 8px; flex: none; }
 @media (min-width: 1024px) { .right { display: flex; } }
 
+/* Google Play badge: only where the bar has room for it */
+.playBadge {
+  display: none;
+  align-items: center;
+  margin-right: 4px;
+  border-radius: 6px;
+  transition: transform 0.15s ease;
+}
+
+@media (min-width: 1280px) { .playBadge { display: inline-flex; } }
+
+.playBadge:hover { transform: translateY(-1px); }
+.playBadge:focus-visible { outline: 2px solid var(--ed-brand); outline-offset: 2px; }
+.playBadge img { display: block; height: 38px; width: auto; }
+
+.sheetPlayBadge { display: inline-flex; justify-content: center; }
+.sheetPlayBadge img { display: block; height: 44px; width: auto; }
+
 .loginLink {
   height: 38px;
   display: inline-flex;
   align-items: center;
-  padding: 0 12px;
-  font-family: var(--ed-mono);
-  font-size: 12.5px;
+  padding: 0 16px;
+  font-family: var(--ed-sans);
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ed-ink);
+  letter-spacing: -0.01em;
+  color: var(--ed-brand);
+  background: #fff;
+  border: 1px solid var(--ed-brand);
+  border-radius: 2px;
   text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-.loginLink:hover { color: var(--ed-brand); }
+.loginLink:hover { background: var(--ed-brand-tint); }
+.loginLink:focus-visible { outline: 2px solid var(--ed-brand); outline-offset: 2px; }
 
 .profileBtn {
   display: inline-flex;
@@ -167,8 +203,8 @@
   padding: 0 12px;
   border: 1px solid var(--ed-line);
   background: #fff;
-  font-family: var(--ed-mono);
-  font-size: 12px;
+  font-family: var(--ed-sans);
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ed-ink);
   cursor: pointer;

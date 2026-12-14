@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'YES Bank Credit Card Value Calculator',
         description: 'Discover how much you can save with YES Bank credit cards.',
-    }
+    },
+    alternates: {
+        canonical: '/calculator/yes',
+    },
 }
 
 export default function YesCalculatorPage() {

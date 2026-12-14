@@ -1,3 +1,5 @@
 export { HomeHero } from "./HomeHero";
-export { HomeServices, HomeHowItWorks, HomeApp, HomeTestimonials, HomeSecurity } from "./HomeSections";
+export { HomeServices, HomeHowItWorks, HomeApp, HomeSecurity } from "./HomeSections";
+export { HomeTestimonials } from "./testimonials/HomeTestimonials";
 export { HomeReportShowcase, HomeFaq } from "./HomeInteractive";
+export { HomeLoanOffers } from "./loans/HomeLoanOffers";

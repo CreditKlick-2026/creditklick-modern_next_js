@@ -14,7 +14,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     title: "Resources",
     links: [
       { name: "Credit Score", href: "/credit-score" },
-      { name: "Credit Card", href: "/credit-cards" },
+      { name: "Credit Cards", href: "/credit-cards" },
       { name: "Credit Refine", href: "/refine", isHighlight: true },
     ],
   },
@@ -29,13 +29,13 @@ export const FOOTER_SECTIONS: FooterSection[] = [
     ],
   },
   {
-    title: "Quick Links",
+    title: "Calculators",
     links: [
       { name: "EMI Calculator", href: "/emi" },
-      { name: "AU VALUE Calculator", href: "/calculator/au" },
-      { name: "IDFC FIRST VALUE Calculator", href: "/calculator/idfc" },
-      { name: "SBI SCLICK VALUE Calculator", href: "/calculator/sbi-click" },
-      { name: "YES BANK VALUE Calculator", href: "/calculator/yes" },
+      { name: "AU Bank Card Value", href: "/calculator/au" },
+      { name: "IDFC FIRST Card Value", href: "/calculator/idfc" },
+      { name: "SBI SimplyCLICK Value", href: "/calculator/sbi-click" },
+      { name: "YES BANK Card Value", href: "/calculator/yes" },
     ],
   },
   {
@@ -44,7 +44,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { name: "Privacy Policy", href: "/privacy-policy" },
       { name: "Terms and Conditions", href: "/terms-conditions" },
       { name: "Return & Refund Policy", href: "/return-refund" },
-      { name: "Posh Policy", href: "/posh-policy" },
+      { name: "POSH Policy", href: "/posh-policy" },
       { name: "Cookies Policy", href: "/cookies-policy" },
       { name: "Grievance Redressal", href: "/grievance-redressal" },
     ],
@@ -69,11 +69,11 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     viewBox: "0 0 24 24",
   },
   {
-    name: "Twitter",
+    name: "X (Twitter)",
     href: "https://twitter.com/creditklickfin",
     badgeClass: "badge-twitter",
     svgPath:
-      "M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z",
+      "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z",
     viewBox: "0 0 24 24",
   },
   {
@@ -102,13 +102,12 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   },
 ];
 
-export const COMPANY_ADDRESS =
-  "HEADOFFICE - PLOT 112 UDYOG VIHAR PHASE-1 GURGAON, HARYANA, 122016";
+export const COMPANY_ADDRESS = "Plot 112, Udyog Vihar Phase-1, Gurgaon, Haryana 122016";
 
-export const LEGAL_LINKS = [
-  { name: "Terms of Use", href: "/terms-conditions" },
-  { name: "Privacy Policy", href: "/privacy-policy" },
-  { name: "Grievance Redressal", href: "/grievance-redressal" },
-  { name: "Cookies Policy", href: "/cookies-policy" },
-  { name: "POSH Policy", href: "/posh-policy" },
-];
+export const COMPANY_LEGAL_NAME = "Incredible Management Services Pvt. Ltd.";
+
+export const CONTACT = {
+  phone: "+91 8800 367 367",
+  phoneHref: "tel:+918800367367",
+  email: "support@creditklick.com",
+};

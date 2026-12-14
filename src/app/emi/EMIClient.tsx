@@ -1,11 +1,12 @@
 "use client"
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title, TooltipItem, LegendItem } from 'chart.js'
+import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title, type ChartOptions, type TooltipItem } from 'chart.js'
 import { Doughnut, Bar } from 'react-chartjs-2'
+import { ed, cx } from '@/components/editorial'
 import './emi.css'
 
 // Register Chart.js components
@@ -13,11 +14,11 @@ ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarEle
 
 // Brand palette shared by both charts
 const COLORS = {
-    principal: '#2563eb',
-    principalBorder: '#1d4ed8',
+    principal: '#155dfc',
+    principalBorder: '#0f4ad1',
     interest: '#dbe8fd',
-    interestBorder: '#93c5fd',
-    balance: '#1c398e',
+    interestBorder: '#93b8ff',
+    balance: '#0b3ea8',
 }
 
 // Loan Types Configuration
@@ -36,27 +37,31 @@ export default function EMIClient() {
 
     const currentLoanConfig = loanTypes.find(l => l.id === activeLoanType)
 
-    // Update defaults when loan type changes
-    useEffect(() => {
-        if (currentLoanConfig) {
-            setLoanAmount(currentLoanConfig.defaultAmount)
-            setInterestRate(currentLoanConfig.defaultRate)
-            setTenureYears(currentLoanConfig.defaultTenure)
+    const selectLoanType = (id: string) => {
+        setActiveLoanType(id)
+        const cfg = loanTypes.find((l) => l.id === id)
+        if (cfg) {
+            setLoanAmount(cfg.defaultAmount)
+            setInterestRate(cfg.defaultRate)
+            setTenureYears(cfg.defaultTenure)
         }
-    }, [activeLoanType, currentLoanConfig])
+    }
 
     // Calculate EMI and Amortization
     const calculations = useMemo(() => {
-        const principal = parseFloat(loanAmount.toString())
-        const monthlyRate = parseFloat(interestRate.toString()) / 100 / 12
-        const months = parseFloat(tenureYears.toString()) * 12
+        const principal = Number(loanAmount) || 0
+        const monthlyRate = (Number(interestRate) || 0) / 100 / 12
+        const months = Math.max(0, Math.round((Number(tenureYears) || 0) * 12))
 
-        if (monthlyRate === 0 || months === 0) {
+        if (principal <= 0 || monthlyRate <= 0 || months <= 0) {
             return { emi: 0, totalInterest: 0, totalAmount: 0, amortization: [], yearlyData: [] }
         }
 
         const emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
             (Math.pow(1 + monthlyRate, months) - 1)
+        if (!Number.isFinite(emi)) {
+            return { emi: 0, totalInterest: 0, totalAmount: 0, amortization: [], yearlyData: [] }
+        }
 
         const totalAmount = emi * months
         const totalInterest = totalAmount - principal
@@ -126,7 +131,7 @@ export default function EMIClient() {
         }],
     }
 
-    const pieOptions: any = {
+    const pieOptions: ChartOptions<'doughnut'> = {
         responsive: true,
         maintainAspectRatio: true,
         plugins: {
@@ -155,7 +160,7 @@ export default function EMIClient() {
                 label: 'Principal',
                 data: calculations.yearlyData.map(d => d.principal),
                 backgroundColor: COLORS.principal,
-                borderRadius: 4,
+                borderRadius: 2,
             },
             {
                 label: 'Interest',
@@ -163,18 +168,18 @@ export default function EMIClient() {
                 backgroundColor: COLORS.interest,
                 borderColor: COLORS.interestBorder,
                 borderWidth: 1,
-                borderRadius: 4,
+                borderRadius: 2,
             },
             {
                 label: 'Balance',
                 data: calculations.yearlyData.map(d => d.balance),
                 backgroundColor: COLORS.balance,
-                borderRadius: 4,
+                borderRadius: 2,
             }
         ],
     }
 
-    const barOptions: any = {
+    const barOptions: ChartOptions<'bar'> = {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
@@ -184,8 +189,8 @@ export default function EMIClient() {
             title: {
                 display: true,
                 text: 'EMI Payment / Year',
-                color: '#1c398e',
-                font: { size: 15, weight: '700' }
+                color: '#1c1b19',
+                font: { size: 15, weight: 600 }
             }
         },
         scales: {
@@ -194,7 +199,7 @@ export default function EMIClient() {
                 beginAtZero: true,
                 grid: { color: '#eef2f8' },
                 ticks: {
-                    callback: (value: number) => '₹' + (value / 100000).toFixed(0) + 'L'
+                    callback: (value) => '₹' + (Number(value) / 100000).toFixed(0) + 'L'
                 }
             }
         }
@@ -221,7 +226,7 @@ export default function EMIClient() {
                 <div className="emi-wrap">
                     <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
                         <span className="emi-eyebrow">Free tool</span>
-                        <h1 className="emi-title">EMI Calculator</h1>
+                        <h1 className="emi-title">EMI <span>Calculator.</span></h1>
                         <p className="emi-lead">
                             Calculate your EMI for Home Loan, Personal Loan, Business Loan &amp; Car Loan
                         </p>
@@ -235,7 +240,7 @@ export default function EMIClient() {
                                 type="button"
                                 role="tab"
                                 aria-selected={activeLoanType === loan.id}
-                                onClick={() => setActiveLoanType(loan.id)}
+                                onClick={() => selectLoanType(loan.id)}
                                 className={`emi-tab ${activeLoanType === loan.id ? 'is-active' : ''}`}
                             >
                                 {loan.name}
@@ -418,9 +423,9 @@ export default function EMIClient() {
 
                     {/* Apply Button */}
                     <div className="emi-cta">
-                        <Link href="/credit-score">
+                        <Link href="/credit-score" className={cx(ed.btn, ed.btnSolid)}>
                             Apply for {currentLoanConfig?.name}
-                            <ArrowRight />
+                            <ArrowRight size={16} aria-hidden="true" />
                         </Link>
                     </div>
                 </div>

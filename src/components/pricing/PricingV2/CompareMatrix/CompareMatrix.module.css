@@ -1,12 +1,23 @@
+/* Desktop comparison: contained, ruled table with a sticky plan header and sticky category bands */
+
 .matrix { display: none; }
 
 @media (min-width: 900px) {
-    .matrix { display: block; }
+    .matrix {
+        /* same column as the plan cards: calc(100% - 64px), max 1136px */
+        display: block;
+        width: calc(100% - 64px);
+        max-width: var(--pv-max);
+        margin: 0 auto;
+        border: 1px solid var(--pv-line);
+        border-bottom: 0;
+        background: #fff;
+    }
 }
 
 .mRow {
     display: grid;
-    grid-template-columns: minmax(280px, 1.25fr) repeat(var(--pv-cols, 3), minmax(0, 1fr));
+    grid-template-columns: minmax(260px, 1.25fr) repeat(var(--pv-cols, 3), minmax(0, 1fr));
 }
 
 .mHead {
@@ -15,6 +26,7 @@
     z-index: 3;
     background: #fff;
     border-bottom: 1px solid var(--pv-line);
+    box-shadow: 0 8px 16px -14px rgba(15, 23, 42, 0.25);
 }
 
 .mHeadTools {
@@ -28,9 +40,10 @@
     display: grid;
     justify-items: center;
     align-content: end;
-    gap: 6px;
+    gap: 8px;
     padding: 20px;
     text-align: center;
+    border-left: 1px solid var(--pv-line);
 }
 
 .mHeadName {
@@ -40,8 +53,9 @@
     font-family: var(--pv-mono);
     font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--pv-ink-2);
 }
 
 .mBand {
@@ -52,9 +66,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 16px 20px;
+    padding: 14px 20px;
     background: var(--pv-beige);
-    border-bottom: 1px solid var(--pv-beige-line);
+    border-bottom: 1px solid var(--pv-line);
 }
 
 .addonTag {
@@ -66,16 +80,19 @@
     color: #92400e;
     background: #fef3c7;
     border: 1px solid #fcd34d;
+    border-radius: 2px;
 }
 
 .mCellLabel,
 .mCell {
-    min-height: 56px;
+    min-height: 54px;
     display: flex;
     align-items: center;
-    padding: 14px 20px;
+    padding: 13px 20px;
     border-bottom: 1px solid var(--pv-line);
     font-size: 14.5px;
+    color: var(--pv-ink-2);
+    transition: background-color 0.12s ease;
 }
 
 .mCell {
@@ -85,11 +102,10 @@
 }
 
 .mRow:hover .mCellLabel,
-.mRow:hover .mCell { background: #f8faff; }
+.mRow:hover .mCell { background: var(--pv-green-soft); }
 
 /* Popular column tint, carried down the whole matrix */
-
-.mColPopular { background: rgba(219, 232, 253, 0.45); }
+.mColPopular { background: rgba(243, 247, 255, 0.8); }
 
 .infoWrapper {
     display: inline-flex;
@@ -100,12 +116,6 @@
     vertical-align: middle;
 }
 
-.infoIcon {
-    opacity: 0.6;
-    transition: opacity 0.15s ease, color 0.15s ease;
-}
+.infoIcon { opacity: 0.6; transition: opacity 0.15s ease, color 0.15s ease; }
 
-.infoWrapper:hover .infoIcon {
-    opacity: 1;
-    color: var(--pv-green-ink);
-}
+.infoWrapper:hover .infoIcon { opacity: 1; color: var(--pv-green); }

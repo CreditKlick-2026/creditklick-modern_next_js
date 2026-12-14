@@ -83,7 +83,7 @@ export function BlogFeaturedPost({ post, baseBlogPath }: BlogFeaturedPostProps) 
                             {excerptText}
                         </p>
                     )}
-                    <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#155dfc] dark:text-[#60a5fa]">
+                    <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#155dfc] dark:text-[#3b7bff]">
                         <span>Read full guide</span>
                         <ArrowRight className="w-4 h-4" />
                     </div>

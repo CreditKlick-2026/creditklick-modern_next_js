@@ -2,19 +2,15 @@
 
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { ed, cx, Section, SectionHeader } from '@/components/editorial'
+import { SectionGap } from '@/components/editorial/SectionGap'
 import './credit-cards.css'
 
 const fadeInUp = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-}
-
-const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+    hidden: { opacity: 0, y: 24 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.45 } }
 }
 
 interface CreditCard {
@@ -42,65 +38,53 @@ interface CreditCardsClientProps {
 
 export default function CreditCardsClient({ creditCards, creditTable, feesCharges }: CreditCardsClientProps) {
     return (
-        <div>
+        <div className="cc">
             {/* Hero */}
-            <section className="bg-gray-100 py-6">
-                <div className="container-custom">
-                    <motion.h1
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-3xl md:text-4xl font-semibold text-blue-900 text-center uppercase"
-                    >
-                        Credit Card
-                    </motion.h1>
-                </div>
-            </section>
-
-            {/* Main Content */}
-            <section className="section-padding">
-                <div className="container-custom">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <motion.div
-                            variants={fadeInUp}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            className="space-y-6"
-                        >
-                            <h2 className="text-2xl md:text-3xl font-semibold text-indigo-900 uppercase">
-                                Compare & Apply Credit Cards Online
-                            </h2>
-                            <p className="text-blue-900">
-                                At CreditKlick, you can search applications online for credit cards and choose the perfect one.
-                                By your eligibility, you can review pre-approved offers from top companies like YES Bank,
-                                IDFC Bank, AU Bank as well as others. You can also get immediate approval.
-                            </p>
-                            <p className="text-blue-900">
-                                Credit cards provide benefits in many categories, including fuel, shopping, and travel,
-                                with the help of rewards points, cashback and discounts. We&apos;ve covered essential details
-                                on credit card options on this webpage, you can also compare different benefits by various cards.
-                            </p>
-                            <Link href="/credit-score" className="cc-btn cc-btn-lg">
+            <section className="cc-hero">
+                <div className={ed.container}>
+                    <div className="cc-hero-grid">
+                        <motion.div variants={fadeInUp} initial="hidden" animate="visible">
+                            <span className={ed.eyebrow}>Credit cards</span>
+                            <h1 className="cc-hero-title">
+                                Compare &amp; apply for <span>credit cards online.</span>
+                            </h1>
+                            <div className="cc-hero-copy">
+                                <p>
+                                    At CreditKlick, you can search applications online for credit cards and choose the perfect one.
+                                    By your eligibility, you can review pre-approved offers from top companies like YES Bank,
+                                    IDFC FIRST Bank, AU Bank as well as others. You can also get immediate approval.
+                                </p>
+                                <p>
+                                    Credit cards provide benefits in many categories, including fuel, shopping, and travel,
+                                    with the help of rewards points, cashback and discounts. Compare different benefits by card below.
+                                </p>
+                            </div>
+                            <Link href="/credit-score" className={cx(ed.btn, ed.btnSolid)}>
                                 Apply Now
-                                <ArrowRight aria-hidden="true" />
+                                <ArrowRight size={16} aria-hidden="true" />
                             </Link>
                         </motion.div>
 
-                        <motion.div
-                            variants={fadeInUp}
-                            initial="hidden"
-                            whileInView="visible"
-                            viewport={{ once: true }}
-                            className="flex justify-center"
-                        >
-                            <div className="relative w-full max-w-lg aspect-square">
-                                <Image
-                                    src="/assets/heroimages/ccgifw.webp"
-                                    alt="Credit Cards Animation"
-                                    fill
-                                    className="object-contain"
-                                    priority
-                                />
+                        <motion.div variants={fadeInUp} initial="hidden" animate="visible" className="cc-stack" aria-hidden="true">
+                            <div className="cc-stack-cards">
+                                <div className="cc-stack-card cc-stack-back">
+                                    <p className="cc-face-bank">AU Bank</p>
+                                    <div className="cc-face-chip" />
+                                    <p className="cc-face-number">•••• •••• 1048</p>
+                                    <div className="cc-face-net"><span /><span /></div>
+                                </div>
+                                <div className="cc-stack-card cc-stack-mid">
+                                    <p className="cc-face-bank">IDFC FIRST</p>
+                                    <div className="cc-face-chip" />
+                                    <p className="cc-face-number">•••• •••• 7892</p>
+                                    <div className="cc-face-net"><span /><span /></div>
+                                </div>
+                                <div className="cc-stack-card cc-stack-front">
+                                    <p className="cc-face-bank">CreditKlick Picks</p>
+                                    <div className="cc-face-chip" />
+                                    <p className="cc-face-number">•••• •••• 4321</p>
+                                    <div className="cc-face-net"><span /><span /></div>
+                                </div>
                             </div>
                         </motion.div>
                     </div>
@@ -108,96 +92,83 @@ export default function CreditCardsClient({ creditCards, creditTable, feesCharge
             </section>
 
             {/* Credit Card Options */}
-            <section className="py-16 bg-gray-100">
-                <div className="container-custom">
-                    <motion.div
-                        variants={staggerContainer}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-                    >
-                        {creditCards.map((card) => (
-                            <motion.div key={card.name} variants={fadeInUp}>
-                                <Link href={card.href} className="cc-tile">
-                                    <div className="cc-face" style={{ '--cc-bg': card.bg } as CSSProperties} aria-hidden="true">
-                                        <p className="cc-face-bank">{card.bank}</p>
-                                        <div className="cc-face-chip" />
-                                        <p className="cc-face-number">•••• •••• 4321</p>
-                                        <div className="cc-face-net"><span /><span /></div>
-                                    </div>
-                                    <h3 className="cc-tile-name">{card.name}</h3>
-                                    <span className="cc-btn cc-btn-block">Check Now</span>
-                                </Link>
-                            </motion.div>
-                        ))}
-                    </motion.div>
+            <Section tone="beige">
+                <SectionHeader
+                    eyebrow="Card partners"
+                    title="Explore cards by"
+                    accent="leading banks."
+                />
+                <div className="cc-grid">
+                    {creditCards.map((card) => (
+                        <Link key={card.name} href={card.href} className="cc-tile">
+                            <div className="cc-face" style={{ '--cc-bg': card.bg } as CSSProperties} aria-hidden="true">
+                                <p className="cc-face-bank">{card.bank}</p>
+                                <div className="cc-face-chip" />
+                                <p className="cc-face-number">•••• •••• 4321</p>
+                                <div className="cc-face-net"><span /><span /></div>
+                            </div>
+                            <h3 className="cc-tile-name">{card.name}</h3>
+                            <span className={cx(ed.btn, ed.btnSolid)} style={{ width: '100%', marginTop: 'auto' }}>
+                                Check Now
+                            </span>
+                        </Link>
+                    ))}
                 </div>
-            </section>
+            </Section>
+
+            <SectionGap />
 
             {/* Credit Card Table */}
-            <section className="section-padding">
-                <div className="container-custom">
-                    <motion.div
-                        variants={fadeInUp}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                    >
-                        <h2 className="text-2xl font-semibold text-blue-900 mb-8 text-center">
-                            Available Credit Cards
-                        </h2>
-                        <div className="overflow-x-auto">
-                            <table className="w-full max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
-                                <thead>
-                                    <tr className="bg-blue-100">
-                                        <th className="px-6 py-4 text-left font-semibold text-blue-900">Credit Card</th>
-                                        <th className="px-6 py-4 text-left font-semibold text-blue-900">Category</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {creditTable.map((item, index) => (
-                                        <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
-                                            <td className="px-6 py-4">{item.card}</td>
-                                            <td className="px-6 py-4">{item.category}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                        <div className="text-center mt-8">
-                            <Link href="/credit-score" className="cc-btn">
-                                Apply for Credit Card
-                                <ArrowRight aria-hidden="true" />
-                            </Link>
-                        </div>
-                    </motion.div>
+            <Section>
+                <SectionHeader
+                    eyebrow="Compare"
+                    title="Available"
+                    accent="credit cards."
+                />
+                <div className="cc-table-wrap">
+                    <table className="cc-table">
+                        <thead>
+                            <tr>
+                                <th>Credit Card</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {creditTable.map((item, index) => (
+                                <tr key={index}>
+                                    <td>{item.card}</td>
+                                    <td>{item.category}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
-            </section>
+                <div className={cx(ed.actions, ed.actionsCenter)} style={{ marginTop: 32 }}>
+                    <Link href="/credit-score" className={cx(ed.btn, ed.btnSolid)}>
+                        Apply for Credit Card
+                        <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                </div>
+            </Section>
+
+            <SectionGap />
 
             {/* Fees & Charges */}
-            <section className="py-16 bg-gray-50">
-                <div className="container-custom">
-                    <motion.div
-                        variants={fadeInUp}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                    >
-                        <h2 className="text-2xl font-semibold text-teal-800 mb-8">
-                            Interest Rates and Charges
-                        </h2>
-                        <div className="space-y-6">
-                            {feesCharges.map((item, index) => (
-                                <div key={index} className="bg-white p-6 rounded-xl shadow">
-                                    <h3 className="font-semibold text-gray-800 uppercase mb-2">{item.rate}</h3>
-                                    <p className="text-gray-600">{item.charge}</p>
-                                </div>
-                            ))}
+            <Section tone="beige">
+                <SectionHeader
+                    eyebrow="Fees & charges"
+                    title="Interest rates"
+                    accent="& charges."
+                />
+                <div className="cc-fees">
+                    {feesCharges.map((item, index) => (
+                        <div key={index} className="cc-fee-card">
+                            <h3>{item.rate}</h3>
+                            <p>{item.charge}</p>
                         </div>
-                    </motion.div>
+                    ))}
                 </div>
-            </section>
+            </Section>
         </div>
     )
 }

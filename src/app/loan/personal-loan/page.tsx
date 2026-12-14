@@ -1,5 +1,7 @@
 import { Metadata } from 'next'
 import PersonalLoanClient from './PersonalLoanClient'
+import { PL_FAQS } from './content'
+import { getBreadcrumbSchema, getFAQSchema, getFinancialProductSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: 'Personal Loan Offers - Compare Banks & NBFCs | CreditKlick',
@@ -15,6 +17,25 @@ export const metadata: Metadata = {
     },
 }
 
+const jsonLd = [
+    getBreadcrumbSchema([
+        { name: 'Home', url: '/' },
+        { name: 'Personal Loan', url: '/loan/personal-loan' },
+    ]),
+    getFAQSchema(PL_FAQS),
+    getFinancialProductSchema({
+        name: 'Personal Loan Offers',
+        description: 'Compare personal loan offers from banks and NBFCs — interest rate, EMI, processing fee and in-hand amount.',
+        provider: 'CreditKlick',
+        category: 'Loan',
+    }),
+]
+
 export default function PersonalLoanPage() {
-    return <PersonalLoanClient />
+    return (
+        <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+            <PersonalLoanClient />
+        </>
+    )
 }

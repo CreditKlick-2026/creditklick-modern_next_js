@@ -1,11 +1,18 @@
 .sectionSub {
     margin: 0 auto;
     max-width: 560px;
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 15.5px;
+    line-height: 1.65;
     color: var(--pv-muted);
 }
 
-/* ── Comparison matrix (desktop) ─────────────────────────────────────────── */
+/* "Compare plans": no full-bleed band. The heading is centred and the table below uses the same
+   column as the plan cards, header and CTA (editorial 1200px container → 1136px content). */
+.compare {
+    margin-top: 16px;
+    padding-bottom: 88px;
+}
 
-.compare { border-top: 1px solid var(--pv-line); }
+@media (min-width: 768px) {
+    .compare { margin-top: 24px; padding-bottom: 112px; }
+}

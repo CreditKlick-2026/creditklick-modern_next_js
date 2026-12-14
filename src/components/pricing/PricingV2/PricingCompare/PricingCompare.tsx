@@ -52,11 +52,9 @@ export function PricingCompare(props: PricingCompareProps) {
             style={{ scrollMarginTop: "var(--pv-nav-h)" }}
         >
             <div className={styles.sectionHead}>
-                <div className={styles.eyebrowWrapper}>
-                    <span className={styles.eyebrow}>COMPARE</span>
-                </div>
+                <span className={styles.pill}>Compare plans</span>
                 <h2 id={titleId} className={`${styles.serif} ${styles.sectionTitle}`}>
-                    See exactly what you get with each plan
+                    See exactly what you get <span className={styles.accent}>with each plan.</span>
                 </h2>
                 <p className={styles.sectionSub}>Every feature, every plan — side by side. No surprises.</p>
             </div>

@@ -2,7 +2,7 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, Outfit, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import { Inter, Outfit, Source_Serif_4, JetBrains_Mono, Geist } from "next/font/google";
 import "./globals.css";
 
 import { Toaster } from 'react-hot-toast'
@@ -24,7 +24,14 @@ const outfit = Outfit({
   display: 'swap',
 });
 
-// Editorial kit: serif headlines + mono eyebrows/buttons (see src/styles/editorial.css)
+// Marketing face: plain grotesk for headlines, buttons and body (see src/styles/editorial.css)
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+  display: 'swap',
+});
+
+// Editorial kit: serif + mono accents (see src/styles/editorial.css)
 const serifDisplay = Source_Serif_4({
   variable: "--font-serif-display",
   subsets: ["latin"],
@@ -45,7 +52,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#2563eb',
+  themeColor: '#155dfc',
 }
 
 export const metadata: Metadata = {
@@ -124,7 +131,7 @@ export default function RootLayout({
   const websiteSchema = getWebsiteSchema()
 
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable} ${serifDisplay.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${outfit.variable} ${serifDisplay.variable} ${mono.variable} ${geist.variable}`}>
       <head>
         {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />

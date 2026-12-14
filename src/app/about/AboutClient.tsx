@@ -23,7 +23,7 @@ import {
     VisionArt,
     Wave,
 } from '@/components/about/AboutIllustrations'
-import './about.css'
+import './AboutClient.css'
 
 const fadeUp = {
     initial: { opacity: 0, y: 32 },
@@ -352,7 +352,7 @@ function MissionVision() {
     ];
     return (
         <section>
-            <Wave />
+            <Wave fill="#155dfc" />
             <div className="ab-mv-band">
                 <div className="ab-mv-grid">
                     {cards.map(({ Art, title, text }, i) => (
@@ -366,7 +366,7 @@ function MissionVision() {
                     ))}
                 </div>
             </div>
-            <Wave flip />
+            <Wave flip fill="#155dfc" />
         </section>
     );
 }
@@ -381,7 +381,7 @@ function Values() {
             <div className="ab-values">
                 {values.map(({ icon: Icon, title, text }, i) => (
                     <motion.div key={title} {...stagger(i, 0.1)} className="ab-value">
-                        <div className="ab-value-blob" aria-hidden="true" />
+                        <span className="ab-value-index" aria-hidden="true">0{i + 1}</span>
                         <span className="ab-value-icon">
                             <Icon aria-hidden="true" />
                         </span>

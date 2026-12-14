@@ -41,22 +41,22 @@ export function HomeEmiCalculator() {
   const activeConfig = LOAN_CONFIGS[activeCalculator];
 
   return (
-    <div className="ck-emi-card md:w-4/6 w-5/6 mx-auto my-10 shadow-lg p-2 rounded-xl">
+    <div className="ck-emi-card">
       <EmiTabs
         activeCalculator={activeCalculator}
         onSelectType={handleLoanTypeChange}
       />
 
       <div className="md:flex">
-        <div className="p-4 md:w-1/2">
-          <div className="ck-emi-header-banner p-4 bg-gradient-to-r from-gray-50 to-blue-100">
-            <p className="font-semibold md:text-lg text-xs">EMI calculator for</p>
-            <h4 className="font-semibold md:text-2xl text-md text-blue-900">
+        <div className="p-6 md:w-1/2">
+          <div className="ck-emi-header-banner">
+            <p className="font-medium text-xs uppercase tracking-wider text-gray-600">EMI calculator for</p>
+            <h4 className="font-semibold md:text-xl text-base text-brand mt-1">
               {activeConfig.name}
             </h4>
           </div>
 
-          <div className="w-5/6 mx-auto font-semibold text-xs md:text-sm py-4">
+          <div className="font-semibold text-xs md:text-sm pt-5">
             <EmiSliders
               config={activeConfig}
               loanAmount={loanAmount}

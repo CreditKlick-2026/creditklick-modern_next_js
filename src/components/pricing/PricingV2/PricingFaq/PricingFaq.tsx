@@ -1,22 +1,21 @@
 'use client';
 
 import React, { useId } from "react";
-import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import shared from "../PricingShared.module.css";
 import local from "./PricingFaq.module.css";
+import { pricingFaqs } from "../../pricingPlansData";
 
 const styles = { ...shared, ...local };
-import { pricingFaqs } from "../../pricingPlansData";
 
 export function PricingFaq() {
     const titleId = useId();
     return (
-        <section aria-labelledby={titleId} style={{ borderTop: "1px solid var(--pv-line)" }}>
+        <section className={styles.faqSection} aria-labelledby={titleId}>
             <div className={styles.sectionHead}>
-                <span className={styles.eyebrow}>FREQUENTLY ASKED QUESTIONS</span>
+                <span className={styles.pill}>FAQ</span>
                 <h2 id={titleId} className={`${styles.serif} ${styles.sectionTitle}`}>
-                    Questions about credit repair & plans
+                    Questions about credit repair <span className={styles.accent}>&amp; plans.</span>
                 </h2>
             </div>
             <div className={styles.faqList}>
@@ -29,29 +28,6 @@ export function PricingFaq() {
                         <p className={styles.faqA}>{faq.a}</p>
                     </details>
                 ))}
-            </div>
-        </section>
-    );
-}
-
-export function PricingCta() {
-    const titleId = useId();
-    return (
-        <section className={styles.cta} aria-labelledby={titleId}>
-            <span className={styles.eyebrow}>START YOUR RECOVERY</span>
-            <h2 id={titleId} className={`${styles.serif} ${styles.ctaTitle}`}>
-                Take Control of Your Credit Score & Financial Freedom Today
-            </h2>
-            <p className={styles.ctaSub}>
-                Check your credit report for free, or partner with a dedicated Credit Guru to remove negative remarks and target a 750+ CIBIL score.
-            </p>
-            <div className={styles.ctaActions}>
-                <Link href="/credit-score" className={`${styles.btn} ${styles.btnSolid}`}>
-                    Check Free Score <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link href="/contact" className={`${styles.btn} ${styles.btnOutline}`}>
-                    Talk to Credit Guru
-                </Link>
             </div>
         </section>
     );

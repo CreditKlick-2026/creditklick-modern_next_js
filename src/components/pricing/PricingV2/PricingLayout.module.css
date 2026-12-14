@@ -8,12 +8,21 @@
  */
 /* Plan-card grid, loading skeleton and empty state (pricing page + plan cards) */
 
-/* ── Plan cards ──────────────────────────────────────────────────────────── */
+/* ── Plan cards: contained, ruled grid (never full width) ────────────────── */
 
 .cards {
     display: grid;
     grid-template-columns: 1fr;
-    border-bottom: 1px solid var(--pv-line);
+    width: calc(100% - 32px);
+    max-width: var(--pv-max);
+    margin: 40px auto 0;
+    background: #fff;
+    border: 1px solid var(--pv-line);
+    box-shadow: 0 30px 60px -40px rgba(15, 23, 42, 0.35);
+}
+
+@media (min-width: 768px) {
+    .cards { width: calc(100% - 64px); margin-top: 48px; }
 }
 
 @media (min-width: 900px) {
@@ -21,19 +30,19 @@
 }
 
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 28px 24px 32px;
-    border-top: 1px solid var(--pv-line);
+    padding: 28px 22px 30px;
     background: #fff;
 }
 
+.card + .card { border-top: 1px solid var(--pv-line); }
+
 @media (min-width: 900px) {
-    .card { border-top: 0; padding: 32px 28px 36px; }
-    .card + .card { border-left: 1px solid var(--pv-line); }
+    .card { padding: 32px 28px 36px; }
+    .card + .card { border-top: 0; border-left: 1px solid var(--pv-line); }
 }
-
-
 
 .skeleton {
     height: 520px;

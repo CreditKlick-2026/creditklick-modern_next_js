@@ -1,56 +1,68 @@
 /* ==========================================================================
-   CREDITKLICK HOME EMI CALCULATOR STYLESHEET
+   CREDITKLICK MULTI-LOAN EMI CALCULATOR — EDITORIAL STYLE
    ========================================================================== */
 
 .ck-emi-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 2.5rem;
-  margin-bottom: 2.5rem;
-  padding: 0.5rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+  max-width: 960px;
+  border: 1px solid var(--ed-line, #e5e5e5);
+  border-radius: 2px;
+  box-shadow: var(--ed-shadow-card);
   background-color: #ffffff;
 }
 
+.ck-emi-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--ed-line, #e5e5e5);
+  border-bottom: 1px solid var(--ed-line, #e5e5e5);
+}
+
 @media (min-width: 768px) {
-  .ck-emi-card {
-    width: 66.666667%;
+  .ck-emi-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .ck-emi-tab-btn {
-  padding: 0.5rem 1rem;
+  padding: 16px 20px;
   text-align: left;
-  margin-left: auto;
-  margin-right: auto;
   width: 100%;
-  margin-top: 0.25rem;
-  margin-bottom: 0.25rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: all 0.2s ease;
+  gap: 4px;
+  background: #ffffff;
+  color: var(--ed-ink, #1c1b19);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-@media (min-width: 768px) {
-  .ck-emi-tab-btn {
-    width: 33.333333%;
-  }
+.ck-emi-tab-btn:hover {
+  background: var(--ed-brand-tint, #f3f7ff);
 }
 
-.ck-emi-tab-active {
-  background-color: #60a5fa;
+.ck-emi-tab-btn p {
+  color: var(--ed-muted, #5b5953);
+}
+
+.ck-emi-tab-active,
+.ck-emi-tab-active:hover {
+  background-color: var(--ed-brand, #155dfc);
   color: #ffffff;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  border-radius: 0.75rem;
+}
+
+.ck-emi-tab-active p {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .ck-emi-header-banner {
-  padding: 1rem;
-  background: linear-gradient(to right, #f9fafb, #dbeafe);
-  border-radius: 0.5rem;
+  padding: 14px 16px;
+  background: var(--ed-brand-tint, #f3f7ff);
+  border: 1px solid var(--ed-brand-soft, #dbe8fd);
+  border-radius: 2px;
 }

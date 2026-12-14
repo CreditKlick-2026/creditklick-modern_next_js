@@ -205,7 +205,7 @@ const CTAIcon = ({ customIconUrl }: { type?: string; customIconUrl?: string }) =
                     y1="60"
                     x2="60"
                     y2="25"
-                    stroke="#1e40af"
+                    stroke="#0b3ea8"
                     strokeWidth="3"
                     strokeLinecap="round"
                     initial={{ rotate: -60 }}
@@ -213,7 +213,7 @@ const CTAIcon = ({ customIconUrl }: { type?: string; customIconUrl?: string }) =
                     transition={{ duration: 1.5, ease: "easeOut" }}
                     style={{ transformOrigin: '60px 60px' }}
                 />
-                <circle cx="60" cy="60" r="6" fill="#1e40af" />
+                <circle cx="60" cy="60" r="6" fill="#0b3ea8" />
             </svg>
             {/* Checkmark badge */}
             <motion.div

@@ -15,7 +15,7 @@ export const EmiBreakdown: React.FC<EmiBreakdownProps> = ({ calculations }) => {
     <div className="font-semibold text-xs md:text-sm pt-4 border-t mt-4">
       <span className="flex justify-between py-2">
         <p>Monthly EMI</p>
-        <p className="text-blue-600 font-bold">
+        <p className="text-brand font-bold">
           ₹{calculations.emi.toLocaleString("en-IN")}
         </p>
       </span>

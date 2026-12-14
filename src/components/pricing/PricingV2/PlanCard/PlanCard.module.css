@@ -1,12 +1,16 @@
 .btnOnDark {
-    background: transparent;
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: #fff;
+    color: var(--pv-dark);
+    border: 1px solid #fff;
 }
 
-.btnOnDark:hover { background: rgba(255, 255, 255, 0.08); }
+.btnOnDark:hover { background: var(--ed-brand-soft); color: var(--pv-dark); }
 
-.cardPopular { background: var(--pv-beige); }
+/* Popular plan: brand-tinted cell with a brand rule on top */
+.cardPopular {
+    background: var(--ed-brand-tint);
+    box-shadow: inset 0 3px 0 var(--pv-green);
+}
 
 .cardDark {
     background: var(--pv-dark);
@@ -19,14 +23,18 @@
     flex-wrap: wrap;
     gap: 8px;
     min-height: 24px;
-    font-family: var(--pv-mono);
+    font-family: var(--pv-sans);
     font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--pv-ink-2);
 }
 
-.badgeCurrent { color: #fff; background: var(--pv-green); border-color: var(--pv-green); }
+.cardPopular .cardTier { color: var(--pv-green); }
+.cardDark .cardTier { color: var(--ed-ondark-eyebrow, #7fa9ff); }
+
+.badgeCurrent { color: var(--pv-green); background: #fff; border-color: var(--pv-green); }
 
 .priceRow {
     display: flex;
@@ -35,9 +43,17 @@
     margin-top: 18px;
 }
 
-.priceCurrency { font-family: var(--pv-serif); font-size: 22px; align-self: flex-start; margin-top: 8px; }
+.priceCurrency { font-family: var(--pv-sans); font-size: 22px; font-weight: 500; align-self: flex-start; margin-top: 7px; color: var(--pv-muted); }
+.cardDark .priceCurrency { color: rgba(255, 255, 255, 0.7); }
 
-.priceValue { font-family: var(--pv-serif); font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
+.priceValue {
+    font-family: var(--pv-sans);
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
 
 .pricePer { font-size: 15px; color: var(--pv-muted); }
 
@@ -53,8 +69,8 @@
 .billedNote {
     margin-top: 8px;
     min-height: 20px;
-    font-family: var(--pv-mono);
-    font-size: 12px;
+    font-family: var(--pv-sans);
+    font-size: 12.5px;
     color: var(--pv-muted);
 }
 
@@ -63,26 +79,26 @@
 .cardDesc {
     margin: 14px 0 22px;
     min-height: 44px;
-    font-size: 14px;
+    font-size: 14.5px;
     line-height: 1.55;
     color: var(--pv-muted);
 }
 
-.cardDark .cardDesc { color: rgba(255, 255, 255, 0.7); }
+.cardDark .cardDesc { color: var(--ed-ondark-text, rgba(255, 255, 255, 0.74)); }
 
 .cardDivider {
     margin: 26px 0 18px;
     padding-top: 18px;
-    border-top: 1px dashed var(--pv-beige-line);
-    font-family: var(--pv-mono);
+    border-top: 1px dashed var(--pv-line-strong);
+    font-family: var(--pv-sans);
     font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--pv-faint);
 }
 
-.cardDark .cardDivider { border-top-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.5); }
+.cardDark .cardDivider { border-top-color: var(--ed-ondark-line, rgba(255, 255, 255, 0.14)); color: rgba(255, 255, 255, 0.5); }
 
 .featureList {
     display: grid;
@@ -98,44 +114,42 @@
     gap: 10px;
     font-size: 14px;
     line-height: 1.45;
+    color: var(--pv-ink-2);
 }
 
-.tick { flex: none; margin-top: 2px; color: var(--pv-green); }
+.cardDark .featureItem { color: rgba(255, 255, 255, 0.88); }
 
-.cardDark .tick { color: #60a5fa; }
+.tick { flex: none; margin-top: 2px; color: var(--ed-success, #047857); }
 
-.proAiToggleRow {
-    margin: 14px 0 6px;
-}
+.cardDark .tick { color: var(--ed-ondark-accent, #a9c6ff); }
+
+/* ── "Add AI Agent" switch on the Pro card ───────────────────────────────── */
+
+.proAiToggleRow { margin: 14px 0 6px; }
 
 .proAiToggleBtn {
     display: flex;
     align-items: center;
     gap: 10px;
     width: 100%;
-    padding: 8px 14px;
-    background: #ffffff;
-    border: 1.5px solid #bfdbfe;
-    border-radius: 9999px;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid var(--pv-brand-line);
+    border-radius: 2px;
     cursor: pointer;
     font-family: var(--pv-sans);
     font-size: 13px;
     font-weight: 600;
-    color: #1e40af;
-    transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.08);
+    color: var(--pv-green-ink);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.proAiToggleBtn:hover {
-    background: #eff6ff;
-    border-color: #60a5fa;
-}
+.proAiToggleBtn:hover { border-color: var(--pv-green); }
+.proAiToggleBtn:focus-visible { outline: 2px solid var(--pv-green); outline-offset: 2px; }
 
 .proAiActive {
-    background: #eff6ff;
-    border-color: #2563eb;
-    color: #1e3a8a;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16);
+    border-color: var(--pv-green);
+    box-shadow: inset 0 0 0 1px var(--pv-green);
 }
 
 .proAiSwitchTrack {
@@ -143,15 +157,13 @@
     position: relative;
     width: 32px;
     height: 18px;
-    background: #cbd5e1;
+    background: var(--pv-line-strong);
     border-radius: 9999px;
     transition: background 0.2s ease;
     flex-shrink: 0;
 }
 
-.proAiActive .proAiSwitchTrack {
-    background: #2563eb;
-}
+.proAiActive .proAiSwitchTrack { background: var(--pv-green); }
 
 .proAiSwitchThumb {
     position: absolute;
@@ -159,15 +171,13 @@
     left: 2px;
     width: 14px;
     height: 14px;
-    background: #ffffff;
+    background: #fff;
     border-radius: 50%;
     transition: transform 0.2s ease;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-.proAiActive .proAiSwitchThumb {
-    transform: translateX(14px);
-}
+.proAiActive .proAiSwitchThumb { transform: translateX(14px); }
 
 .proAiToggleText {
     flex: 1;

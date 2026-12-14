@@ -1,0 +1,180 @@
+/* Animated art for /loan/personal-loan (see LoanFlowArt.tsx). Editorial tokens from src/styles/editorial.css. */
+
+/* ── shared SVG text / strokes ─────────────────────────────────────────── */
+.mono9 { font-family: var(--ed-mono); font-size: 9px; letter-spacing: 0.08em; fill: var(--ed-muted); }
+.mono9Faint { font-family: var(--ed-mono); font-size: 8.5px; letter-spacing: 0.08em; fill: var(--ed-faint); }
+.label12 { font-family: var(--ed-sans); font-size: 12px; font-weight: 600; fill: var(--ed-ink); }
+.label11 { font-family: var(--ed-sans); font-size: 11px; font-weight: 600; fill: var(--ed-ink); }
+.code { font-family: var(--ed-mono); font-size: 8.5px; font-weight: 700; fill: var(--ed-brand); }
+.amount { font-family: var(--ed-mono); font-size: 17px; font-weight: 700; fill: var(--ed-ink); letter-spacing: -0.02em; }
+.pillText { font-family: var(--ed-mono); font-size: 10px; font-weight: 700; fill: #fff; letter-spacing: 0.02em; }
+.hair { stroke: var(--ed-line); stroke-width: 1; }
+.card { fill: #fff; stroke: var(--ed-line-strong); stroke-width: 1; filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.06)); }
+.avatarBg { fill: var(--ed-brand-tint); stroke: var(--ed-brand-soft); }
+.bar { fill: #ececec; }
+
+/* ── 1 · hero flow ─────────────────────────────────────────────────────── */
+.hero { display: block; width: 100%; height: auto; margin: 4px 0 26px; max-width: 540px; overflow: visible; }
+
+.link { fill: none; stroke: var(--ed-line-strong); stroke-width: 1.2; }
+.flow {
+  fill: none; stroke: var(--ed-brand); stroke-width: 1.6; stroke-linecap: round;
+  stroke-dasharray: 2 9; opacity: 0.55;
+  animation: flowDash 1.4s linear infinite;
+}
+.flowMuted { stroke: #cbd5e1; }
+@keyframes flowDash { to { stroke-dashoffset: -22; } }
+
+.hubRing { fill: none; stroke: var(--ed-brand-soft); stroke-width: 1.5; stroke-dasharray: 3 6; transform-origin: 252px 122px; animation: spin 14s linear infinite; }
+.hubCore { filter: drop-shadow(0 8px 14px rgba(21, 93, 252, 0.35)); transform-origin: 252px 122px; animation: hubBeat 7s ease-in-out infinite; }
+@keyframes hubBeat { 0%, 8% { transform: scale(1); } 12% { transform: scale(1.08); } 18%, 100% { transform: scale(1); } }
+.shieldTick { stroke-dasharray: 20; stroke-dashoffset: 20; animation: tickDraw 7s ease infinite; }
+@keyframes tickDraw { 0%, 8% { stroke-dashoffset: 20; } 16%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 20; } }
+
+.lender { animation: lenderIn 7s ease infinite; animation-delay: calc(var(--i) * 0.08s); }
+@keyframes lenderIn { 0%, 100% { opacity: 0.85; } 30%, 90% { opacity: 1; } }
+.lenderNo { animation-name: lenderNo; }
+@keyframes lenderNo { 0%, 30% { opacity: 0.9; } 38%, 90% { opacity: 0.5; } 100% { opacity: 0.9; } }
+
+.verdict { transform: scale(0); animation: verdict 7s cubic-bezier(.3, 1.6, .5, 1) infinite; animation-delay: calc(var(--i) * 0.08s); }
+@keyframes verdict { 0%, 30% { transform: scale(0); } 36% { transform: scale(1.18); } 40%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
+
+.offersPill { opacity: 0; transform-origin: 133px 65px; animation: pill 7s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+@keyframes pill { 0%, 68% { opacity: 0; transform: translateY(6px) scale(0.6); } 74%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+
+/* ── 2 · checking radar ────────────────────────────────────────────────── */
+.radar { display: block; width: 220px; max-width: 70%; height: auto; margin: 0 auto 4px; overflow: visible; }
+.ring { fill: none; stroke: var(--ed-line); stroke-width: 1; }
+.ringDash { stroke-dasharray: 3 5; stroke: var(--ed-line-strong); }
+.sweep { animation: spin 2.4s linear infinite; }
+.radarLink { stroke: var(--ed-brand-soft); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.6s ease; }
+.radarLinkOn { stroke-dashoffset: 0; }
+.ping { fill: none; stroke: var(--ed-brand); stroke-width: 1.2; opacity: 0; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { opacity: 0.7; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(2.6); } }
+.blip { fill: #cbd5e1; stroke: #fff; stroke-width: 1.5; transition: fill 0.4s ease; }
+.blipOn { fill: var(--ed-brand); }
+.blipBar { fill: var(--ed-success); opacity: 0; transform: scaleX(0); transform-box: fill-box; transform-origin: left; transition: opacity 0.3s ease, transform 0.5s ease; }
+.blipBarOn { opacity: 0.9; transform: scaleX(1); }
+.progress { fill: none; stroke: var(--ed-brand); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset 0.8s ease; }
+.lock .shackle { fill: none; stroke: var(--ed-brand); stroke-width: 2.4; stroke-linecap: round; transform: translateY(-3.5px); transition: transform 0.35s cubic-bezier(.3, 1.6, .5, 1); }
+.lockShut .shackle { transform: none; }
+
+/* ── 3 · lender match map ──────────────────────────────────────────────── */
+.map {
+  position: relative; margin: 0 0 20px; padding: 18px 14px 14px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.06) 1px, transparent 0) 0 0 / 18px 18px,
+    #fff;
+  border: 1px solid var(--ed-line);
+}
+@media (min-width: 640px) { .map { padding: 20px 22px 16px; } }
+
+.mapHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
+.mapKicker { margin: 0; font-family: var(--ed-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ed-brand); }
+.mapLegend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; font-size: 12px; color: var(--ed-muted); }
+.mapLegend span { display: inline-flex; align-items: center; gap: 6px; }
+.mapLegend i { width: 8px; height: 8px; border-radius: 50%; }
+
+.mapStage {
+  position: relative;
+  display: grid; gap: 10px 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "hub hub" "l r";
+}
+.mapStage > .mapCol:first-of-type { grid-area: l; }
+.mapStage > .mapCol:last-of-type { grid-area: r; }
+.mapHubWrap { grid-area: hub; display: flex; justify-content: center; padding-bottom: 6px; }
+@media (min-width: 900px) {
+  .mapStage { grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); grid-template-areas: "l hub r"; gap: 10px 64px; }
+  .mapHubWrap { align-items: center; padding: 0; }
+}
+
+.mapLines { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.mapLink {
+  fill: none; stroke: var(--tone); stroke-width: 1.4; opacity: 0.35;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.8s ease forwards;
+}
+.mapFlow { fill: none; stroke: var(--tone); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 10; opacity: 0.7; animation: flowDash 1.6s linear infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.mapCol { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+
+.mapHub {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, var(--ed-brand-dot), var(--ed-brand-deep));
+  color: #fff; box-shadow: 0 18px 36px -16px rgba(21, 93, 252, 0.6);
+  animation: hubPop 0.6s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+@media (max-width: 479px) { .mapHub { width: 144px; height: 144px; } .mapHubSub { font-size: 9px; } .mapHubCount { font-size: 30px; } }
+.mapHubRing { position: absolute; inset: -9px; border-radius: 50%; border: 1.5px dashed var(--ed-brand-soft); animation: spin 18s linear infinite; }
+.mapHubCount { font-family: var(--ed-mono); font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.mapHubLabel { margin-top: 4px; max-width: 110px; font-size: 12px; font-weight: 600; line-height: 1.25; }
+.mapHubSub { margin-top: 6px; font-family: var(--ed-mono); font-size: 10px; color: rgba(255, 255, 255, 0.78); }
+@keyframes hubPop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+
+.chip {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) 10px; align-items: center; gap: 10px;
+  width: 100%; min-height: 52px; padding: 8px 12px 8px 8px; text-align: left;
+  background: #fff; border: 1px solid var(--ed-line); border-radius: 4px; cursor: pointer;
+  box-shadow: 0 6px 16px -12px rgba(15, 23, 42, 0.35);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  animation: chipIn 0.45s ease both; animation-delay: calc(0.15s + var(--i) * 0.06s);
+}
+.chip:hover, .chip:focus-visible { border-color: var(--tone); transform: translateY(-1px); box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.45); outline: none; }
+@keyframes chipIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 479px) {
+  .chip { grid-template-columns: 26px minmax(0, 1fr); gap: 7px; padding: 7px 8px; min-height: 46px; }
+  .chip .chipDot { display: none; }
+}
+
+.mapLogo {
+  display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden;
+  background: #fff; border: 1px solid var(--ed-line); border-radius: 3px;
+}
+@media (max-width: 479px) { .mapLogo { width: 26px; height: 26px; } }
+.mapLogo img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.mapLogo b { font-family: var(--ed-mono); font-size: 10.5px; color: var(--ed-brand); }
+.mapLogo svg { width: 16px; height: 16px; color: var(--ed-brand); }
+
+.chipText { display: flex; flex-direction: column; min-width: 0; }
+.chipText b { overflow: hidden; font-size: 13px; font-weight: 600; color: var(--ed-ink); white-space: nowrap; text-overflow: ellipsis; }
+.chipText small { overflow: hidden; margin-top: 2px; font-family: var(--ed-mono); font-size: 11px; color: var(--ed-muted); white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 479px) { .chipText b { font-size: 12px; } .chipText small { font-size: 10px; white-space: normal; line-height: 1.35; } }
+.chipDot { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent); }
+
+.mapRejected {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; padding: 10px 12px;
+  font: inherit; font-size: 13px; color: var(--ed-muted); text-align: center;
+  background: var(--ed-canvas); border: 1px dashed var(--ed-line-strong); border-radius: 3px; cursor: pointer;
+}
+.mapRejected:hover { color: var(--ed-ink); border-color: var(--ed-faint); }
+.mapRejected svg { width: 16px; height: 16px; flex: none; color: #ef4444; }
+
+/* ── 4 · small scenes ──────────────────────────────────────────────────── */
+.mini { display: block; width: 56px; height: 56px; flex: none; overflow: visible; }
+.upShackle { animation: unlock 3.6s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+@keyframes unlock { 0%, 30% { transform: none; } 45%, 85% { transform: translateY(-7px); } 100% { transform: none; } }
+.upTag { opacity: 0; animation: tag 3.6s ease infinite; }
+.upTagText { font-family: var(--ed-mono); font-size: 12px; font-weight: 700; fill: #fff; }
+@keyframes tag { 0%, 42% { opacity: 0; transform: translate(-8px, 8px); } 52%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+.growBar { animation: grow 3.2s ease infinite; transform: scaleY(0.3); }
+@keyframes grow { 0% { transform: scaleY(0.3); } 40%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0.3); } }
+.growLine { stroke-dasharray: 1; stroke-dashoffset: 1; animation: growDraw 3.2s ease infinite; }
+@keyframes growDraw { 0%, 15% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+.growHead { opacity: 0; animation: growHead 3.2s ease infinite; }
+@keyframes growHead { 0%, 50% { opacity: 0; } 58%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow, .hubRing, .hubCore, .lender, .sweep, .ping, .mapHubRing, .mapFlow, .upShackle, .growBar, .growLine, .growHead, .shieldTick { animation: none; }
+  .shieldTick, .growLine { stroke-dashoffset: 0; }
+  .growHead, .upTag { opacity: 1; animation: none; }
+  .growBar { transform: none; }
+  .verdict { animation: none; transform: none; }
+  .offersPill { animation: none; opacity: 1; transform: none; }
+  .mapLink, .chip, .mapHub { animation: none; stroke-dashoffset: 0; }
+}

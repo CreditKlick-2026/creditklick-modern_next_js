@@ -50,6 +50,9 @@ body {
 }
 html {
   scroll-behavior: smooth;
+  /* Keep the scrollbar's space even when a popup / menu locks scrolling (body overflow: hidden),
+     so the page never jumps left-right when the login popup opens or closes */
+  scrollbar-gutter: stable;
 }
 * {
   -webkit-tap-highlight-color: transparent;
@@ -71,7 +74,7 @@ video {
 }
 .btn-primary {
   color: #fff;
-  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  background: linear-gradient(90deg, #155dfc, #0f4ad1);
   border-radius: 0.5rem;
   padding: 0.75rem 1.5rem;
   font-weight: 600;
@@ -87,9 +90,9 @@ video {
     0 10px 10px -5px #0000000a;
 }
 .btn-secondary {
-  color: #1d4ed8;
+  color: #0f4ad1;
   background-color: #fff;
-  border: 2px solid #2563eb;
+  border: 2px solid #155dfc;
   border-radius: 0.5rem;
   padding: 0.75rem 1.5rem;
   font-weight: 600;
@@ -106,7 +109,7 @@ video {
   transition: all 0.2s;
 }
 .btn-ghost:hover {
-  color: #2563eb;
+  color: #155dfc;
   background-color: #eff6ff;
 }
 .card {
@@ -147,8 +150,8 @@ video {
   transition: all 0.2s;
 }
 .input-field:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px #3b82f633;
+  border-color: #3b7bff;
+  box-shadow: 0 0 0 2px #3b7bff33;
 }
 .section-padding {
   padding-top: 4rem;
@@ -223,11 +226,11 @@ video {
   position: relative;
 }
 .link-hover:hover {
-  color: #2563eb;
+  color: #155dfc;
 }
 .link-hover:after {
   content: "";
-  background-color: #2563eb;
+  background-color: #155dfc;
   width: 0;
   height: 2px;
   transition: width 0.3s;
@@ -270,7 +273,7 @@ video {
   color: #16a34a;
 }
 .score-good {
-  color: #2563eb;
+  color: #155dfc;
 }
 .score-fair {
   color: #ca8a04;
@@ -287,7 +290,7 @@ video {
 }
 .text-gradient {
   color: #0000;
-  background-image: linear-gradient(90deg, #2563eb, #4f46e5);
+  background-image: linear-gradient(90deg, #155dfc, #4f46e5);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -484,15 +487,15 @@ video {
   margin-bottom: 0;
 }
 .prose a {
-  color: #2563eb;
+  color: #155dfc;
   text-underline-offset: 3px;
-  -webkit-text-decoration: underline #93c5fd;
-  text-decoration: underline #93c5fd;
+  -webkit-text-decoration: underline #93b8ff;
+  text-decoration: underline #93b8ff;
   transition: all 0.2s;
 }
 .prose a:hover {
-  color: #1d4ed8;
-  text-decoration-color: #2563eb;
+  color: #0f4ad1;
+  text-decoration-color: #155dfc;
 }
 .prose ul {
   margin-bottom: 1.25rem;
@@ -510,7 +513,7 @@ video {
   padding-left: 0.25rem;
 }
 .prose li::marker {
-  color: #2563eb;
+  color: #155dfc;
 }
 .prose ul ul,
 .prose ol ol,
@@ -535,7 +538,7 @@ video {
 .prose blockquote {
   color: #4b5563;
   background-color: #f9fafb;
-  border-left: 4px solid #2563eb;
+  border-left: 4px solid #155dfc;
   border-radius: 0 0.5rem 0.5rem 0;
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
@@ -745,7 +748,7 @@ video {
   box-shadow: 0 2px 8px #155dfc40;
 }
 .cookie-btn-primary:hover {
-  background: #0d4ed8;
+  background: #0f4ad1;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px #155dfc59;
 }

@@ -6,12 +6,12 @@ export const dynamic = 'force-static'
 export const revalidate = 3600 // Revalidate every hour
 
 export const metadata: Metadata = {
-    title: 'Check Free Credit Score Online |CIRF Credit Report - CreditKlick',
-    description: 'Get your free credit score and detailed credit report online from Crif . Monitor your credit health, get personalized loan offers, and insights to improve your score at CreditKlick.',
+    title: 'Check Free Credit Score Online | CRIF Credit Report - CreditKlick',
+    description: 'Get your free credit score and detailed CRIF credit report online. Monitor your credit health, get personalized loan offers, and insights to improve your score at CreditKlick.',
     keywords: ['free credit score check', 'check cibil score free', 'crif credit report india', 'online credit score', 'improve credit score', 'credit monitoring service'],
     openGraph: {
         title: 'Check Your Credit Score Online for Free | CreditKlick',
-        description: 'Instant access to your crif credit report. Join 200K+ users who trust CreditKlick for their financial health monitoring.',
+        description: 'Instant access to your CRIF credit report. Join 200K+ users who trust CreditKlick for their financial health monitoring.',
         images: ['/assets/Cibil/scoremeter.png'],
     },
     alternates: {
@@ -46,7 +46,7 @@ export default function CreditScorePage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify([faqSchema, productSchema]) }}
             />
-            <CreditScoreClient />
+            <CreditScoreClient withoutHero />
         </>
     );
 }

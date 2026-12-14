@@ -8,7 +8,10 @@ export const metadata: Metadata = {
     openGraph: {
         title: 'SBI SimplyCLICK Credit Card Calculator | CreditKlick',
         description: 'Discover your rewards with SBI SimplyCLICK credit card.',
-    }
+    },
+    alternates: {
+        canonical: '/calculator/sbi-click',
+    },
 }
 
 export default function SBIClickCalculatorPage() {

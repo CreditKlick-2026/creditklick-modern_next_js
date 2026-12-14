@@ -72,7 +72,7 @@ export const RIGHT_NODES: readonly ServiceNode[] = [
   {
     title: "Customer App / Portal",
     desc: "Easy 24/7 access to resources & live debt resolution tracking.",
-    href: "/login",
+    href: "/?login=1",
     tag: "Real-Time Tracking",
     Icon: CustomerPortalIcon,
     iconColor: "#155dfc",
